@@ -3,6 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <!-- Soporte PWA (App Web Progresiva para Android y iPhone) -->
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PrestaControl">
+    <link id="pwaManifest" rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;PrestaControl&quot;,&quot;short_name&quot;:&quot;PrestaControl&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#0f172a&quot;,&quot;theme_color&quot;:&quot;#4f46e5&quot;,&quot;icons&quot;:[{&quot;src&quot;:&quot;https://placehold.co/192x192/4f46e5/ffffff?text=PC&quot;,&quot;sizes&quot;:&quot;192x192&quot;,&quot;type&quot;:&quot;image/png&quot;},{&quot;src&quot;:&quot;https://placehold.co/512x512/4f46e5/ffffff?text=PC&quot;,&quot;sizes&quot;:&quot;512x512&quot;,&quot;type&quot;:&quot;image/png&quot;}]}">
     <title>PrestaControl | Gestión Multi-Trabajador de Préstamos</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -41,7 +48,7 @@
                 <div class="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center mx-auto shadow-lg shadow-brand-600/30 text-2xl">
                     <i class="fa-solid fa-hand-holding-dollar"></i>
                 </div>
-                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">PrestaControl</h1>
+                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight app-brand-name">PrestaControl</h1>
                 <p class="text-xs text-slate-500">Gestión de préstamos</p>
                 <div id="cloudStatusLogin" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
                     <span class="w-2 h-2 rounded-full bg-amber-400"></span>
@@ -111,7 +118,7 @@
                     </div>
                     <div class="min-w-0">
                         <div class="flex items-center gap-1.5">
-                            <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight truncate">PrestaControl</h1>
+                            <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight truncate app-brand-name">PrestaControl</h1>
                             <span id="sessionRoleBadge" class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-brand-100 text-brand-700 shrink-0">
                                 Admin
                             </span>
@@ -135,6 +142,12 @@
                         class="admin-only p-2 sm:px-3 sm:py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition flex items-center gap-1.5">
                         <i class="fa-solid fa-users-gear"></i>
                         <span class="hidden lg:inline">Cobrador</span>
+                    </button>
+
+                    <button onclick="window.openDailyCloseModal()" title="Cuadre de Caja Diario"
+                        class="p-2 sm:px-3 sm:py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-cash-register"></i>
+                        <span class="hidden lg:inline">Caja Hoy</span>
                     </button>
 
                     <button onclick="window.openAdminSettingsModal()" title="Config. Admin"
@@ -271,6 +284,7 @@
 
                     <div class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl" id="filterTabs">
                         <button onclick="window.setFilter('ALL')" data-filter="ALL" class="filter-btn active px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-slate-900 shadow-sm">Todos</button>
+                        <button onclick="window.setFilter('DUE_TODAY')" data-filter="DUE_TODAY" class="filter-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600">Hoy</button>
                         <button onclick="window.setFilter('ACTIVE')" data-filter="ACTIVE" class="filter-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600">Activos</button>
                         <button onclick="window.setFilter('UP_TO_DATE')" data-filter="UP_TO_DATE" class="filter-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600">Al día</button>
                         <button onclick="window.setFilter('OVERDUE')" data-filter="OVERDUE" class="filter-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600">Vencidos</button>
@@ -319,7 +333,7 @@
         </main>
 
         <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
-            PrestaControl &copy; 2026 &mdash; <span id="syncFooterLabel">Almacenamiento Local Activo</span>
+            <span class="app-brand-name">PrestaControl</span> &copy; 2026 &mdash; <span id="syncFooterLabel">Almacenamiento Local Activo</span>
         </footer>
     </div>
 
@@ -533,15 +547,21 @@
                 <h2 class="text-base font-bold text-slate-900">Configuración Administrador</h2>
                 <button onclick="window.closeModal('adminSettingsModal')" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-200 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <form onsubmit="window.updateAdminPin(event)" class="p-5 space-y-4">
+            <form onsubmit="window.updateAdminSettings(event)" class="p-5 space-y-4">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nuevo PIN de Administrador (4 a 6 dígitos)</label>
-                    <input type="password" id="newAdminPinInput" required pattern="\d{4,6}" maxlength="6" inputmode="numeric" placeholder="Nuevo PIN"
-                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-center text-lg font-bold tracking-widest outline-none">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nombre del Negocio / App</label>
+                    <input type="text" id="customAppNameInput" maxlength="40" placeholder="Ej. Inversiones López"
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-brand-500">
+                    <p class="text-[11px] text-slate-400 mt-1">Se mostrará en el login, barra superior, pie de página y WhatsApp.</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nuevo PIN de Administrador (opcional, 4 a 6 dígitos)</label>
+                    <input type="password" id="newAdminPinInput" pattern="\d{4,6}" maxlength="6" inputmode="numeric" placeholder="Dejar vacío para no cambiar"
+                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-center text-sm font-bold tracking-widest outline-none focus:ring-2 focus:ring-brand-500">
                 </div>
                 <div class="flex justify-end gap-2">
                     <button type="button" onclick="window.closeModal('adminSettingsModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Cancelar</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700">Guardar PIN</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700">Guardar Cambios</button>
                 </div>
             </form>
         </div>
@@ -693,6 +713,90 @@
         </div>
     </div>
 
+    <!-- ===================================================================== -->
+    <!-- MODAL 7: CIERRE / CUADRE DE CAJA DIARIO                               -->
+    <!-- ===================================================================== -->
+    <div id="dailyCloseModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+            <div class="px-5 py-4 bg-emerald-50 border-b border-emerald-100 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center"><i class="fa-solid fa-cash-register"></i></div>
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Cierre / Cuadre de Caja</h2>
+                        <p class="text-[11px] text-slate-500">Resumen de dinero recaudado por fecha</p>
+                    </div>
+                </div>
+                <button onclick="window.closeModal('dailyCloseModal')" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-emerald-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-4 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between gap-3">
+                    <label class="text-xs font-bold text-slate-700">Fecha del Cuadre:</label>
+                    <input type="date" id="dailyCloseDate" onchange="window.renderDailyClose()"
+                        class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+
+                <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-2xl p-4 shadow-md flex items-center justify-between">
+                    <div>
+                        <span class="text-xs text-emerald-100 block">Total Recaudado en la Fecha</span>
+                        <span class="text-2xl font-extrabold" id="dailyCloseTotal">0,00 €</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-emerald-100 block">Operaciones</span>
+                        <span class="text-xl font-bold" id="dailyCloseCount">0 pagos</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5 text-center">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
+                        <span class="text-[10px] font-bold text-emerald-700 block">Cuota / Capital</span>
+                        <span class="text-xs sm:text-sm font-extrabold text-emerald-900" id="dailyCloseCapital">0,00 €</span>
+                    </div>
+                    <div class="bg-purple-50 border border-purple-200 rounded-xl p-2.5">
+                        <span class="text-[10px] font-bold text-purple-700 block">Solo Interés</span>
+                        <span class="text-xs sm:text-sm font-extrabold text-purple-900" id="dailyCloseInterest">0,00 €</span>
+                    </div>
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2.5">
+                        <span class="text-[10px] font-bold text-indigo-700 block">Liquidaciones</span>
+                        <span class="text-xs sm:text-sm font-extrabold text-indigo-900" id="dailyCloseSettle">0,00 €</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Desglose por Cobrador</h3>
+                    <div id="dailyCloseByWorker" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button type="button" onclick="window.closeModal('dailyCloseModal')" class="px-5 py-2.5 rounded-xl bg-slate-800 text-white text-xs font-semibold">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 8: RECIBO DE PAGO (WHATSAPP)                                    -->
+    <!-- ===================================================================== -->
+    <div id="receiptModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="text-center space-y-1">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-xl">
+                    <i class="fa-solid fa-receipt"></i>
+                </div>
+                <h3 class="text-base font-bold text-slate-900">¡Pago Registrado!</h3>
+                <p class="text-xs text-slate-500">Comprobante listo para enviar al cliente</p>
+            </div>
+            <div id="receiptDetailsBox" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-1.5"></div>
+            <div class="flex flex-col gap-2">
+                <button type="button" id="sendReceiptWhatsappBtn" class="w-full py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Enviar Comprobante por WhatsApp
+                </button>
+                <button type="button" onclick="window.closeModal('receiptModal')" class="w-full py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold">
+                    Listo / Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast -->
     <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -709,11 +813,13 @@
         const WORKERS_KEY = 'prestacontrol_workers_v3';
         const ADMIN_PIN_KEY = 'prestacontrol_admin_pin_v3';
         const CURRENCY_KEY = 'prestacontrol_currency_v3';
+        const APP_NAME_KEY = 'prestacontrol_app_name_v3';
 
         // Estado global
         let loans = [];
         let workers = [];
         let adminPin = '1234';
+        let appName = 'PrestaControl';
         let currentCurrency = 'EUR';
         let currentFilter = 'ALL';
         let currentSession = null;
@@ -736,7 +842,6 @@
         async function initApp() {
             loadLocalData();
 
-            // Intentar conectar a Firebase si existe configuración global o personalizada
             try {
                 if (typeof __firebase_config !== 'undefined' && __firebase_config) {
                     const firebaseConfig = JSON.parse(__firebase_config);
@@ -773,6 +878,13 @@
             if (footer) footer.textContent = text;
         }
 
+        function applyAppName() {
+            document.title = `${appName} | Gestión de Préstamos`;
+            document.querySelectorAll('.app-brand-name').forEach(el => {
+                el.textContent = appName;
+            });
+        }
+
         function subscribeToCloudCollections() {
             if (!useCloud || !db) return;
 
@@ -803,6 +915,11 @@
                         adminPin = data.adminPin;
                         localStorage.setItem(ADMIN_PIN_KEY, adminPin);
                     }
+                    if (data.appName) {
+                        appName = data.appName;
+                        localStorage.setItem(APP_NAME_KEY, appName);
+                        applyAppName();
+                    }
                     if (data.currency && currencyConfigs[data.currency]) {
                         currentCurrency = data.currency;
                         localStorage.setItem(CURRENCY_KEY, currentCurrency);
@@ -814,6 +931,8 @@
 
         function loadLocalData() {
             adminPin = localStorage.getItem(ADMIN_PIN_KEY) || '1234';
+            appName = localStorage.getItem(APP_NAME_KEY) || 'PrestaControl';
+            applyAppName();
             const savedCurrency = localStorage.getItem(CURRENCY_KEY);
             if (savedCurrency && currencyConfigs[savedCurrency]) currentCurrency = savedCurrency;
             syncCurrencySelectors();
@@ -863,11 +982,12 @@
 
         async function saveConfigSettings() {
             localStorage.setItem(ADMIN_PIN_KEY, adminPin);
+            localStorage.setItem(APP_NAME_KEY, appName);
             localStorage.setItem(CURRENCY_KEY, currentCurrency);
             if (useCloud && db) {
                 try {
                     await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'config', 'settings'), {
-                        adminPin, currency: currentCurrency
+                        adminPin, appName, currency: currentCurrency
                     }, { merge: true });
                 } catch (e) { console.error(e); }
             }
@@ -1080,18 +1200,27 @@
         };
 
         window.openAdminSettingsModal = function() {
+            document.getElementById('customAppNameInput').value = appName;
             document.getElementById('newAdminPinInput').value = '';
             window.openModal('adminSettingsModal');
         };
 
-        window.updateAdminPin = async function(event) {
+        window.updateAdminSettings = async function(event) {
             event.preventDefault();
+            const newName = document.getElementById('customAppNameInput').value.trim();
             const newPin = document.getElementById('newAdminPinInput').value.trim();
-            if (!/^\d{4,6}$/.test(newPin)) { showToast('Usa entre 4 y 6 dígitos', 'error'); return; }
-            adminPin = newPin;
+
+            if (newName) {
+                appName = newName;
+                applyAppName();
+            }
+            if (newPin) {
+                if (!/^\d{4,6}$/.test(newPin)) { showToast('El PIN debe tener entre 4 y 6 dígitos', 'error'); return; }
+                adminPin = newPin;
+            }
             await saveConfigSettings();
             window.closeModal('adminSettingsModal');
-            showToast('PIN de Administrador actualizado', 'success');
+            showToast('Configuración guardada correctamente', 'success');
         };
 
         function populateWorkerFilterDropdown() {
@@ -1175,9 +1304,7 @@
 
         function getLoanStatus(loan) {
             const payments = loan.payments || [];
-            // Total recaudado incluye todos los pagos (Capital/Cuota, Solo Interés y Liquidación)
             const totalPaid = payments.reduce((sum, p) => sum + p.amount, 0);
-            // Solo los abonos que NO son 'INTEREST' reducen la deuda/capital del préstamo
             const capitalPaid = payments
                 .filter(p => p.type !== 'INTEREST')
                 .reduce((sum, p) => sum + p.amount, 0);
@@ -1187,7 +1314,6 @@
 
             const monthlyInterest = +(loan.principal * (loan.interestRate / 100)).toFixed(2);
             const remaining = Math.max(0, +(loan.totalPayable - capitalPaid).toFixed(2));
-            // Capital pendiente exacto (sin intereses futuros)
             const pendingPrincipal = Math.max(0, +(loan.principal - Math.min(loan.principal, capitalPaid)).toFixed(2));
 
             if (loan.settled || remaining <= 0.01 || loan.renewed) {
@@ -1209,9 +1335,12 @@
             }
             const todayStr = new Date().toISOString().split('T')[0];
             if (loan.dueDate < todayStr) {
+                const diffMs = new Date(todayStr + 'T00:00:00') - new Date(loan.dueDate + 'T00:00:00');
+                const overdueDays = Math.max(1, Math.round(diffMs / 86400000));
                 return {
                     code: 'OVERDUE',
                     label: 'Vencido',
+                    overdueDays,
                     badgeClass: 'bg-rose-100 text-rose-700 border-rose-200',
                     dotClass: 'bg-rose-500',
                     totalPaid,
@@ -1225,6 +1354,7 @@
             return {
                 code: 'UP_TO_DATE',
                 label: 'Al día',
+                overdueDays: 0,
                 badgeClass: 'bg-blue-100 text-blue-700 border-blue-200',
                 dotClass: 'bg-blue-500',
                 totalPaid,
@@ -1294,7 +1424,9 @@
                     (l.clientAddress || '').toLowerCase().includes(q);
                 if (!match) return false;
                 const st = getLoanStatus(l);
+                const todayStr = new Date().toISOString().split('T')[0];
                 if (currentFilter === 'ALL') return true;
+                if (currentFilter === 'DUE_TODAY') return st.code !== 'PAID' && l.dueDate <= todayStr;
                 if (currentFilter === 'ACTIVE') return st.code !== 'PAID';
                 return st.code === currentFilter;
             });
@@ -1323,7 +1455,7 @@
                             ${l.clientAddress ? `<a href="${mapUrl}" target="_blank" class="text-[11px] text-brand-600 hover:underline mt-0.5 inline-flex items-center gap-1"><i class="fa-solid fa-location-dot text-rose-500"></i> ${escapeHtml(l.clientAddress)}</a>` : ''}
                         </div>
                         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${st.badgeClass}">
-                            <span class="w-1.5 h-1.5 rounded-full ${st.dotClass}"></span>${st.label}
+                            <span class="w-1.5 h-1.5 rounded-full ${st.dotClass}"></span>${st.label}${st.overdueDays > 0 ? ` (${st.overdueDays}d)` : ''}
                         </span>
                     </div>
 
@@ -1388,7 +1520,7 @@
                     <td class="py-3.5 px-4 text-xs font-semibold text-slate-700">${formatDate(l.dueDate)}</td>
                     <td class="py-3.5 px-4">
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${st.badgeClass}">
-                            <span class="w-1.5 h-1.5 rounded-full ${st.dotClass}"></span>${st.label}
+                            <span class="w-1.5 h-1.5 rounded-full ${st.dotClass}"></span>${st.label}${st.overdueDays > 0 ? ` (${st.overdueDays}d mora)` : ''}
                         </span>
                     </td>
                     <td class="py-3.5 px-4 text-right whitespace-nowrap">
@@ -1670,12 +1802,93 @@
             window.refreshUI();
             window.closeModal('paymentModal');
 
+            const updatedStatus = getLoanStatus(l);
+            const paymentDate = document.getElementById('paymentDate').value;
+            const paymentNote = document.getElementById('paymentNote').value.trim() || defaultNotes[type];
+            const typeLabel = type === 'INTEREST' ? 'Solo Interés' : type === 'SETTLE' ? 'Liquidación Total' : 'Cuota / Capital';
+
+            document.getElementById('receiptDetailsBox').innerHTML = `
+                <div class="flex justify-between"><span class="text-slate-500">Cliente:</span><span class="font-bold text-slate-800">${escapeHtml(l.clientName)}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Tipo:</span><span class="font-bold text-brand-600">${typeLabel}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Fecha:</span><span class="font-semibold text-slate-700">${formatDate(paymentDate)}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Monto Pagado:</span><span class="font-extrabold text-emerald-600">${formatMoney(amt)}</span></div>
+                <div class="flex justify-between pt-1.5 border-t border-slate-200"><span class="text-slate-600 font-semibold">Saldo Restante:</span><span class="font-extrabold text-rose-600">${formatMoney(updatedStatus.remaining)}</span></div>
+            `;
+            document.getElementById('sendReceiptWhatsappBtn').onclick = () => {
+                const phone = l.clientPhone.replace(/\D/g, '');
+                const msg = `*COMPROBANTE DE PAGO - ${appName}*\n` +
+                    `👤 Cliente: ${l.clientName}\n` +
+                    `📌 Concepto: ${typeLabel}\n` +
+                    `💵 Monto pagado: *${formatMoney(amt)}*\n` +
+                    `📅 Fecha: ${formatDate(paymentDate)}\n` +
+                    `⏳ Nuevo saldo restante: *${formatMoney(updatedStatus.remaining)}*\n` +
+                    `📝 Nota: ${paymentNote}\n\n` +
+                    `¡Gracias por su pago!`;
+                window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+            };
+            window.openModal('receiptModal');
+
             if (type === 'INTEREST') {
                 showToast(`Interés de ${formatMoney(amt)} registrado`, 'success');
             } else if (type === 'SETTLE') {
                 showToast(`Préstamo liquidado por ${formatMoney(amt)}`, 'success');
             } else {
                 showToast(`Abono de ${formatMoney(amt)} registrado`, 'success');
+            }
+        };
+
+        // --- CIERRE / CUADRE DE CAJA DIARIO ---
+        window.openDailyCloseModal = function() {
+            const inp = document.getElementById('dailyCloseDate');
+            if (!inp.value) inp.value = new Date().toISOString().split('T')[0];
+            window.renderDailyClose();
+            window.openModal('dailyCloseModal');
+        };
+
+        window.renderDailyClose = function() {
+            const targetDate = document.getElementById('dailyCloseDate').value || new Date().toISOString().split('T')[0];
+            const visible = getVisibleLoans();
+            let total = 0, capital = 0, interest = 0, settle = 0, count = 0;
+            const byWorker = {};
+
+            visible.forEach(l => {
+                (l.payments || []).forEach(p => {
+                    if (p.date === targetDate) {
+                        const pType = p.type || 'CAPITAL';
+                        total += p.amount;
+                        count++;
+                        if (pType === 'INTEREST') interest += p.amount;
+                        else if (pType === 'SETTLE') settle += p.amount;
+                        else capital += p.amount;
+
+                        const wName = p.recordedBy || getWorkerNameById(l.workerId);
+                        if (!byWorker[wName]) byWorker[wName] = { total: 0, count: 0 };
+                        byWorker[wName].total += p.amount;
+                        byWorker[wName].count++;
+                    }
+                });
+            });
+
+            document.getElementById('dailyCloseTotal').textContent = formatMoney(total);
+            document.getElementById('dailyCloseCount').textContent = `${count} pago${count === 1 ? '' : 's'}`;
+            document.getElementById('dailyCloseCapital').textContent = formatMoney(capital);
+            document.getElementById('dailyCloseInterest').textContent = formatMoney(interest);
+            document.getElementById('dailyCloseSettle').textContent = formatMoney(settle);
+
+            const listEl = document.getElementById('dailyCloseByWorker');
+            const entries = Object.entries(byWorker);
+            if (entries.length === 0) {
+                listEl.innerHTML = `<div class="p-4 text-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl">No hay pagos registrados en esta fecha.</div>`;
+            } else {
+                listEl.innerHTML = entries.map(([name, info]) => `
+                    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-xs">
+                        <div>
+                            <span class="font-bold text-slate-800">${escapeHtml(name)}</span>
+                            <span class="text-slate-500 ml-1">(${info.count} cobro${info.count === 1 ? '' : 's'})</span>
+                        </div>
+                        <span class="font-extrabold text-emerald-700">${formatMoney(info.total)}</span>
+                    </div>
+                `).join('');
             }
         };
 
@@ -1731,7 +1944,7 @@
             if (!l) return;
             const st = getLoanStatus(l);
             const phone = l.clientPhone.replace(/\D/g, '');
-            const msg = `Hola *${l.clientName}* (${l.clientDocument || ''}), tu estado de cuenta en *PrestaControl*:\n` +
+            const msg = `Hola *${l.clientName}* (${l.clientDocument || ''}), tu estado de cuenta en *${appName}*:\n` +
                 `💰 Total: ${formatMoney(l.totalPayable)}\n✅ Abonado: ${formatMoney(st.totalPaid)}\n⏳ Saldo: ${formatMoney(st.remaining)}\n📅 Vence: ${formatDate(l.dueDate)}\nEstado: *${st.label}*`;
             window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
         };
@@ -1754,14 +1967,14 @@
         window.exportData = function() {
             const isAdmin = currentSession.role === 'ADMIN';
             const data = {
-                app: 'PrestaControl', version: 3, exportedAt: new Date().toISOString(),
+                app: appName, version: 3, exportedAt: new Date().toISOString(),
                 currency: currentCurrency, workers: isAdmin ? workers : [],
                 loans: isAdmin ? loans : getVisibleLoans()
             };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = url; a.download = `PrestaControl_${new Date().toISOString().split('T')[0]}.json`;
+            a.href = url; a.download = `${appName.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.json`;
             a.click(); URL.revokeObjectURL(url);
             showToast('Respaldo JSON descargado', 'success');
         };
@@ -1800,11 +2013,6 @@
             c.appendChild(t);
             setTimeout(() => t.remove(), 3000);
         }
-
-        window.addEventListener('DOMContentLoaded', initApp);
-    </script>
-</body>
-</html>
 
         window.addEventListener('DOMContentLoaded', initApp);
     </script>
