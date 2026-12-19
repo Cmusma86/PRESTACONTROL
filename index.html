@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <!-- Soporte PWA (App Web Progresiva para Android y iPhone) -->
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#0F172A">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="PrestaControl">
-    <link id="pwaManifest" rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;PrestaControl&quot;,&quot;short_name&quot;:&quot;PrestaControl&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#0f172a&quot;,&quot;theme_color&quot;:&quot;#4f46e5&quot;,&quot;icons&quot;:[{&quot;src&quot;:&quot;https://placehold.co/192x192/4f46e5/ffffff?text=PC&quot;,&quot;sizes&quot;:&quot;192x192&quot;,&quot;type&quot;:&quot;image/png&quot;},{&quot;src&quot;:&quot;https://placehold.co/512x512/4f46e5/ffffff?text=PC&quot;,&quot;sizes&quot;:&quot;512x512&quot;,&quot;type&quot;:&quot;image/png&quot;}]}">
+    <link id="pwaManifest" rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;PrestaControl&quot;,&quot;short_name&quot;:&quot;PrestaControl&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#0F172A&quot;,&quot;theme_color&quot;:&quot;#10B981&quot;,&quot;icons&quot;:[{&quot;src&quot;:&quot;https://placehold.co/192x192/0F172A/34D399?text=PC&quot;,&quot;sizes&quot;:&quot;192x192&quot;,&quot;type&quot;:&quot;image/png&quot;},{&quot;src&quot;:&quot;https://placehold.co/512x512/0F172A/34D399?text=PC&quot;,&quot;sizes&quot;:&quot;512x512&quot;,&quot;type&quot;:&quot;image/png&quot;}]}">
     <title>PrestaControl | Gestión Multi-Trabajador de Préstamos</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -27,13 +26,14 @@
                 extend: {
                     fontFamily: { sans: ['Inter', 'sans-serif'] },
                     colors: {
+                        navy: '#0F172A',
                         brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            900: '#312e81',
+                            50: '#ECFDF5',
+                            100: '#D1FAE5',
+                            500: '#34D399',
+                            600: '#10B981',
+                            700: '#059669',
+                            900: '#1E3A8A',
                         }
                     }
                 }
@@ -41,20 +41,20 @@
         }
     </script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-[#F8FAFC] text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
     <!-- ===================================================================== -->
     <!-- PANTALLA DE INICIO DE SESIÓN (ROLES + PIN)                            -->
     <!-- ===================================================================== -->
-    <div id="loginScreen" class="fixed inset-0 z-50 bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 flex items-center justify-center p-4 overflow-y-auto">
+    <div id="loginScreen" class="fixed inset-0 z-50 bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#0F172A] flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-6 my-auto">
             <div class="text-center space-y-2">
-                <div class="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center mx-auto shadow-lg shadow-brand-600/30 text-2xl">
-                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0F172A] to-[#1E3A8A] text-[#34D399] flex items-center justify-center mx-auto shadow-lg shadow-slate-900/30 text-2xl">
+                    <i class="fa-solid fa-shield-halved"></i>
                 </div>
-                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight app-brand-name">PrestaControl</h1>
-                <p class="text-xs text-slate-500">Gestión de préstamos</p>
-                <div id="cloudStatusLogin" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+                <h1 class="text-2xl font-extrabold text-[#0F172A] tracking-tight app-brand-name">PrestaControl</h1>
+                <p class="text-xs text-slate-500">Software de Control de Préstamos y Cobros</p>
+                <div id="cloudStatusLogin" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-[11px] font-medium text-slate-600">
                     <span class="w-2 h-2 rounded-full bg-amber-400"></span>
                     <span>Conectando base de datos...</span>
                 </div>
@@ -113,21 +113,21 @@
     <div id="appShell" class="hidden flex-col min-h-screen">
 
         <!-- Header Responsive -->
-        <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <header class="bg-[#0F172A] border-b border-slate-800 sticky top-0 z-30 shadow-md text-white">
             <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
                 <!-- Logo y Usuario -->
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-600/20 shrink-0">
-                        <i class="fa-solid fa-hand-holding-dollar text-base sm:text-lg"></i>
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#10B981] to-[#34D399] text-[#0F172A] flex items-center justify-center shadow-md shadow-emerald-500/20 shrink-0">
+                        <i class="fa-solid fa-shield-halved text-base sm:text-lg"></i>
                     </div>
                     <div class="min-w-0">
                         <div class="flex items-center gap-1.5">
-                            <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight truncate app-brand-name">PrestaControl</h1>
-                            <span id="sessionRoleBadge" class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-brand-100 text-brand-700 shrink-0">
+                            <h1 class="text-base sm:text-lg font-extrabold text-white tracking-tight truncate app-brand-name">PrestaControl</h1>
+                            <span id="sessionRoleBadge" class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-[#34D399] shrink-0">
                                 Admin
                             </span>
                         </div>
-                        <span class="text-[11px] sm:text-xs text-slate-500 font-medium block truncate" id="sessionUserName">Administrador</span>
+                        <span class="text-[11px] sm:text-xs text-slate-300 font-medium block truncate" id="sessionUserName">Administrador</span>
                     </div>
                 </div>
 
@@ -327,17 +327,24 @@
                     <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl">
                         <i class="fa-solid fa-folder-open"></i>
                     </div>
-                    <h3 class="text-base font-bold text-slate-800">No hay préstamos en esta vista</h3>
-                    <p class="text-xs sm:text-sm text-slate-500 max-w-sm mx-auto mt-1">Registra un nuevo préstamo para empezar a gestionar tu cartera.</p>
-                    <button onclick="window.openNewLoanModal()" class="mt-4 px-4 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition">
-                        <i class="fa-solid fa-plus mr-1"></i> Registrar Préstamo
-                    </button>
+                    <h3 class="text-sm font-bold text-slate-800">No hay préstamos para mostrar</h3>
+                    <p class="text-xs text-slate-500 mt-1">Ajusta los filtros o registra un nuevo préstamo.</p>
                 </div>
             </section>
         </main>
 
-        <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
-            <span class="app-brand-name">PrestaControl</span> &copy; 2026 &mdash; <span id="syncFooterLabel">Almacenamiento Local Activo</span>
+        <footer class="bg-[#0F172A] border-t border-slate-800 py-4 px-4 text-center text-xs text-slate-300 space-y-1">
+            <div>
+                <span class="font-bold text-white app-brand-name">PrestaControl</span> &copy; 2026 &mdash; <span id="syncFooterLabel" class="text-slate-400">Almacenamiento Local Activo</span>
+            </div>
+            <div class="text-[11px] text-slate-400 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+                <span>Desarrollado por <strong class="text-white">TecnoFix LAB</strong></span>
+                <span class="text-slate-600">•</span>
+                <a href="https://wa.me/34626829038?text=Hola%20TecnoFix%20LAB%2C%20necesito%20soporte%20con%20PrestaControl" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-[#34D399] hover:text-emerald-300 font-semibold transition">
+                    <i class="fa-brands fa-whatsapp"></i> Soporte: +34 626 829 038
+                </a>
+            </div>
         </footer>
     </div>
 
@@ -848,6 +855,7 @@
         let currentFilter = 'ALL';
         let currentSession = null;
         let selectedLoginRole = 'ADMIN';
+        let closePeriod = 'DAY';
 
         // Estado Firebase
         let db = null;
@@ -861,6 +869,8 @@
             COP: { symbol: '$', locale: 'es-CO', code: 'COP' },
             PEN: { symbol: 'S/', locale: 'es-PE', code: 'PEN' }
         };
+
+        const freqLabels = { daily: 'Diario', weekly: 'Semanal', biweekly: 'Quincenal', monthly: 'Mensual' };
 
         // Inicialización principal
         async function initApp() {
@@ -1026,6 +1036,153 @@
             if (sym) sym.textContent = currencyConfigs[currentCurrency].symbol;
         }
 
+        window.changeCurrency = async function(code) {
+            if (!currencyConfigs[code]) return;
+            currentCurrency = code;
+            syncCurrencySelectors();
+            await saveConfigSettings();
+            if (currentSession) window.refreshUI();
+            showToast(`Moneda cambiada a ${code}`, 'info');
+        };
+
+        // --- UTILIDADES DE FORMATO Y CÁLCULO ---
+        function formatMoney(amount) {
+            const cfg = currencyConfigs[currentCurrency] || currencyConfigs.EUR;
+            return new Intl.NumberFormat(cfg.locale, { style: 'currency', currency: cfg.code, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(amount) || 0);
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '--/--/----';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function todayStr() {
+            const d = new Date();
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function addDays(dateStr, days) {
+            const d = new Date(dateStr + 'T12:00:00');
+            d.setDate(d.getDate() + days);
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function diffDays(dateA, dateB) {
+            const a = new Date(dateA + 'T12:00:00');
+            const b = new Date(dateB + 'T12:00:00');
+            return Math.round((a - b) / (1000 * 60 * 60 * 24));
+        }
+
+        function getWorkerName(workerId) {
+            if (!workerId) return 'Directo Admin';
+            const w = workers.find(x => x.id === workerId);
+            return w ? w.name : 'Cobrador Eliminado';
+        }
+
+        function getLoanStatus(loan) {
+            const payments = Array.isArray(loan.payments) ? loan.payments : [];
+            let capitalPaid = 0;
+            let interestOnlyPaid = 0;
+            let settled = Boolean(loan.settled);
+
+            payments.forEach(p => {
+                const amt = Number(p.amount) || 0;
+                if (p.type === 'INTEREST') {
+                    interestOnlyPaid += amt;
+                } else if (p.type === 'SETTLE') {
+                    settled = true;
+                    capitalPaid += amt;
+                } else {
+                    capitalPaid += amt;
+                }
+            });
+
+            const totalPaid = capitalPaid + interestOnlyPaid;
+            const totalToPay = Number(loan.totalToPay) || (Number(loan.principal) + Number(loan.totalInterest || 0));
+            const remaining = settled ? 0 : Math.max(0, totalToPay - capitalPaid);
+            const progress = settled ? 100 : Math.min(100, totalToPay > 0 ? Math.round((capitalPaid / totalToPay) * 100) : 0);
+
+            const today = todayStr();
+            const overdueDays = (!settled && remaining > 0 && loan.dueDate && loan.dueDate < today) ? diffDays(today, loan.dueDate) : 0;
+
+            let statusKey = 'ACTIVE';
+            let label = 'Al día';
+            let badgeClass = 'bg-blue-100 text-blue-700';
+
+            if (loan.renewed) {
+                statusKey = 'PAID';
+                label = 'Renovado';
+                badgeClass = 'bg-amber-100 text-amber-800';
+            } else if (settled || remaining <= 0.01) {
+                statusKey = 'PAID';
+                label = 'Pagado';
+                badgeClass = 'bg-emerald-100 text-emerald-700';
+            } else if (overdueDays > 0) {
+                statusKey = 'OVERDUE';
+                label = 'Vencido';
+                badgeClass = 'bg-rose-100 text-rose-700';
+            } else {
+                statusKey = 'UP_TO_DATE';
+                label = 'Al día';
+                badgeClass = 'bg-indigo-100 text-indigo-700';
+            }
+
+            return { totalPaid, capitalPaid, interestOnlyPaid, remaining, progress, overdueDays, statusKey, label, badgeClass, isPaid: statusKey === 'PAID' };
+        }
+
+        function hasInstallmentDueTodayOrOverdue(loan, st, today) {
+            if (st.isPaid) return false;
+            if (loan.dueDate && loan.dueDate <= today) return true;
+
+            const count = loan.installmentsCount || 1;
+            const step = loan.stepDays || (loan.paymentFrequency === 'daily' ? 1 : loan.paymentFrequency === 'weekly' ? 7 : loan.paymentFrequency === 'biweekly' ? 15 : 30);
+            const paidInstallments = Math.floor((st.capitalPaid + 0.01) / (loan.installmentAmount || 1));
+
+            for (let i = paidInstallments + 1; i <= count; i++) {
+                const dateDue = addDays(loan.startDate || today, step * i);
+                if (dateDue <= today) return true;
+            }
+            return false;
+        }
+
+        function computeLoanMath(amount, monthlyRate, termVal, termUnit, freq, startDateStr) {
+            let totalDays = termVal;
+            let monthsEquivalent = termVal;
+            if (termUnit === 'months') {
+                totalDays = termVal * 30;
+                monthsEquivalent = termVal;
+            } else if (termUnit === 'weeks') {
+                totalDays = termVal * 7;
+                monthsEquivalent = termVal / 4.33;
+            } else {
+                totalDays = termVal;
+                monthsEquivalent = termVal / 30;
+            }
+
+            const totalInterest = amount * (monthlyRate / 100) * monthsEquivalent;
+            const totalToPay = amount + totalInterest;
+
+            let stepDays = 30;
+            if (freq === 'daily') stepDays = 1;
+            else if (freq === 'weekly') stepDays = 7;
+            else if (freq === 'biweekly') stepDays = 15;
+            else stepDays = 30;
+
+            const installmentsCount = Math.max(1, Math.round(totalDays / stepDays));
+            const installmentAmount = totalToPay / installmentsCount;
+            const dueDate = addDays(startDateStr, totalDays);
+
+            return { totalInterest, totalToPay, installmentsCount, installmentAmount, dueDate, totalDays, stepDays };
+        }
+
         // --- LOGIN Y ROLES ---
         window.selectLoginRole = function(role) {
             selectedLoginRole = role;
@@ -1059,6 +1216,29 @@
                 select.innerHTML = workers.map(w =>
                     `<option value="${w.id}">${escapeHtml(w.name)} (${escapeHtml(w.zone)})</option>`
                 ).join('');
+            }
+        }
+
+        function populateWorkerFilterDropdown() {
+            const sel = document.getElementById('workerFilterSelect');
+            if (!sel) return;
+            const prev = sel.value || 'ALL';
+            sel.innerHTML = `<option value="ALL">Todos los Trabajadores</option><option value="ADMIN_DIRECT">Directos Admin</option>` +
+                workers.map(w => `<option value="${w.id}">${escapeHtml(w.name)} (${escapeHtml(w.zone)})</option>`).join('');
+            if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+        }
+
+        function populateLoanWorkerSelect(selectedId = '') {
+            const sel = document.getElementById('loanWorkerId');
+            if (!sel) return;
+            if (currentSession && currentSession.role === 'WORKER') {
+                sel.innerHTML = `<option value="${currentSession.workerId}">${escapeHtml(currentSession.name)} (${escapeHtml(currentSession.zone)})</option>`;
+                sel.disabled = true;
+            } else {
+                sel.disabled = false;
+                sel.innerHTML = `<option value="">Directo Admin</option>` +
+                    workers.map(w => `<option value="${w.id}">${escapeHtml(w.name)} (${escapeHtml(w.zone)})</option>`).join('');
+                sel.value = selectedId || '';
             }
         }
 
@@ -1130,6 +1310,680 @@
             document.getElementById('appShell').classList.remove('flex');
             document.getElementById('loginScreen').classList.remove('hidden');
             populateLoginWorkers();
+        };
+
+        // --- FILTRADO Y RENDERIZADO PRINCIPAL ---
+        function getVisibleLoans() {
+            if (!currentSession) return [];
+            if (currentSession.role === 'WORKER') {
+                return loans.filter(l => l.workerId === currentSession.workerId);
+            }
+            const wf = document.getElementById('workerFilterSelect')?.value || 'ALL';
+            if (wf === 'ALL') return loans;
+            if (wf === 'ADMIN_DIRECT') return loans.filter(l => !l.workerId);
+            return loans.filter(l => l.workerId === wf);
+        }
+
+        window.setFilter = function(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.className = 'filter-btn active px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-slate-900 shadow-sm';
+                } else {
+                    btn.className = 'filter-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600';
+                }
+            });
+            window.renderLoans();
+        };
+
+        window.refreshUI = function() {
+            const visible = getVisibleLoans();
+            let capital = 0, interest = 0, collected = 0, pending = 0, activeCount = 0, overdueCount = 0, completedCount = 0;
+
+            visible.forEach(l => {
+                const st = getLoanStatus(l);
+                capital += Number(l.principal) || 0;
+                interest += (Number(l.totalInterest) || 0) + st.interestOnlyPaid;
+                collected += st.totalPaid;
+                pending += st.remaining;
+                if (st.isPaid) completedCount++;
+                else {
+                    activeCount++;
+                    if (st.statusKey === 'OVERDUE') overdueCount++;
+                }
+            });
+
+            document.getElementById('statCapital').textContent = formatMoney(capital);
+            document.getElementById('statInterest').textContent = formatMoney(interest);
+            document.getElementById('statCollected').textContent = formatMoney(collected);
+            document.getElementById('statPendingSub').textContent = `Por cobrar: ${formatMoney(pending)}`;
+            document.getElementById('statActiveCount').textContent = activeCount;
+            document.getElementById('statCompletedSub').textContent = `${completedCount} finalizados`;
+
+            const odBadge = document.getElementById('statOverdueBadge');
+            if (overdueCount > 0) {
+                odBadge.textContent = `${overdueCount} vencidos`;
+                odBadge.classList.remove('hidden');
+            } else {
+                odBadge.classList.add('hidden');
+            }
+
+            window.renderLoans();
+        };
+
+        window.renderLoans = function() {
+            const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+            const today = todayStr();
+            const isAdmin = currentSession && currentSession.role === 'ADMIN';
+
+            document.querySelectorAll('.admin-col').forEach(th => {
+                if (isAdmin) th.classList.remove('hidden');
+                else th.classList.add('hidden');
+            });
+
+            const filtered = getVisibleLoans().filter(l => {
+                const st = getLoanStatus(l);
+                if (currentFilter === 'DUE_TODAY' && !hasInstallmentDueTodayOrOverdue(l, st, today)) return false;
+                if (currentFilter === 'ACTIVE' && st.isPaid) return false;
+                if (currentFilter === 'UP_TO_DATE' && st.statusKey !== 'UP_TO_DATE') return false;
+                if (currentFilter === 'OVERDUE' && st.statusKey !== 'OVERDUE') return false;
+                if (currentFilter === 'PAID' && !st.isPaid) return false;
+
+                if (query) {
+                    const hay = `${l.clientName || ''} ${l.clientDocument || ''} ${l.clientPhone || ''} ${l.clientAddress || ''}`.toLowerCase();
+                    if (!hay.includes(query)) return false;
+                }
+                return true;
+            });
+
+            const tbody = document.getElementById('loansTableBody');
+            const mobileContainer = document.getElementById('loansMobileCards');
+            const emptyState = document.getElementById('emptyState');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                mobileContainer.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            tbody.innerHTML = filtered.map(l => {
+                const st = getLoanStatus(l);
+                const wName = getWorkerName(l.workerId);
+                return `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="py-3.5 px-4">
+                        <div class="font-bold text-slate-900">${escapeHtml(l.clientName)}</div>
+                        <div class="text-[11px] text-slate-500">${escapeHtml(l.clientPhone)} • ${escapeHtml(l.clientAddress)}</div>
+                    </td>
+                    ${isAdmin ? `<td class="py-3.5 px-4 text-xs font-semibold text-indigo-700">${escapeHtml(wName)}</td>` : ''}
+                    <td class="py-3.5 px-4">
+                        <div class="font-bold text-slate-900">${formatMoney(l.principal)}</div>
+                        <div class="text-[11px] text-purple-600 font-medium">${l.interestRate}% / mes (${formatMoney(l.totalToPay)})</div>
+                    </td>
+                    <td class="py-3.5 px-4 min-w-[150px]">
+                        <div class="flex justify-between text-[11px] font-semibold mb-1">
+                            <span class="text-emerald-600">${formatMoney(st.totalPaid)}</span>
+                            <span class="text-slate-500">${st.progress}%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full ${st.isPaid ? 'bg-emerald-500' : st.overdueDays > 0 ? 'bg-rose-500' : 'bg-brand-600'}" style="width:${st.progress}%"></div>
+                        </div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Resta: ${formatMoney(st.remaining)}</div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <div class="font-bold text-slate-800">${formatMoney(l.installmentAmount)}</div>
+                        <div class="text-[11px] text-slate-500">${freqLabels[l.paymentFrequency] || l.paymentFrequency} • ${l.installmentsCount} cuotas</div>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs font-semibold text-slate-700">
+                        ${formatDate(l.dueDate)}
+                        ${st.overdueDays > 0 ? `<span class="block text-[10px] text-rose-600 font-bold">(${st.overdueDays}d mora)</span>` : ''}
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${st.badgeClass}">${st.label}</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                        <div class="inline-flex items-center gap-1">
+                            ${!st.isPaid ? `<button onclick="window.openPaymentModal('${l.id}')" title="Registrar Abono" class="p-2 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white transition text-xs"><i class="fa-solid fa-money-bill-wave"></i></button>` : ''}
+                            <button onclick="window.openDetailsModal('${l.id}')" title="Ver Detalle" class="p-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition text-xs"><i class="fa-solid fa-eye"></i></button>
+                            <button onclick="window.openEditLoanModal('${l.id}')" title="Editar Préstamo" class="p-2 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition text-xs"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="window.openRenewModal('${l.id}')" title="Renovar" class="p-2 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 transition text-xs"><i class="fa-solid fa-rotate"></i></button>
+                            <button onclick="window.sendWhatsApp('${l.id}')" title="WhatsApp" class="p-2 rounded-lg bg-green-50 text-green-700 hover:bg-green-600 hover:text-white transition text-xs"><i class="fa-brands fa-whatsapp"></i></button>
+                            ${isAdmin ? `<button onclick="window.confirmDeleteLoan('${l.id}')" title="Eliminar" class="p-2 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white transition text-xs"><i class="fa-solid fa-trash-can"></i></button>` : ''}
+                        </div>
+                    </td>
+                </tr>`;
+            }).join('');
+
+            mobileContainer.innerHTML = filtered.map(l => {
+                const st = getLoanStatus(l);
+                return `
+                <div class="bg-slate-50/70 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <h3 class="font-bold text-sm text-slate-900 truncate">${escapeHtml(l.clientName)}</h3>
+                            <p class="text-[11px] text-slate-500 truncate">${escapeHtml(l.clientPhone)} • ${escapeHtml(l.clientAddress)}</p>
+                            ${isAdmin ? `<span class="text-[10px] font-semibold text-indigo-600">${escapeHtml(getWorkerName(l.workerId))}</span>` : ''}
+                        </div>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${st.badgeClass}">${st.label}${st.overdueDays > 0 ? ` (${st.overdueDays}d)` : ''}</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center bg-white rounded-xl p-2 border border-slate-100 text-[11px]">
+                        <div><span class="text-slate-400 block">Prestado</span><strong class="text-slate-800">${formatMoney(l.principal)}</strong></div>
+                        <div><span class="text-slate-400 block">Cuota</span><strong class="text-brand-600">${formatMoney(l.installmentAmount)}</strong></div>
+                        <div><span class="text-slate-400 block">Resta</span><strong class="text-rose-600">${formatMoney(st.remaining)}</strong></div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-1">
+                        <span class="text-[11px] text-slate-500">Vence: <strong>${formatDate(l.dueDate)}</strong></span>
+                        <div class="flex gap-1">
+                            ${!st.isPaid ? `<button onclick="window.openPaymentModal('${l.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold"><i class="fa-solid fa-money-bill-wave"></i></button>` : ''}
+                            <button onclick="window.openDetailsModal('${l.id}')" class="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs"><i class="fa-solid fa-eye"></i></button>
+                            <button onclick="window.openEditLoanModal('${l.id}')" class="p-1.5 rounded-lg bg-white border border-slate-200 text-indigo-700 text-xs"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="window.sendWhatsApp('${l.id}')" class="p-1.5 rounded-lg bg-green-600 text-white text-xs"><i class="fa-brands fa-whatsapp"></i></button>
+                            ${isAdmin ? `<button onclick="window.confirmDeleteLoan('${l.id}')" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs"><i class="fa-solid fa-trash-can"></i></button>` : ''}
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        };
+
+        // --- MODAL PRÉSTAMO (NUEVO / EDITAR / RENOVAR) ---
+        window.setQuickInterest = function(rate) {
+            document.getElementById('interestRate').value = rate;
+            document.getElementById('interestRateSlider').value = rate;
+            window.calculatePreview();
+        };
+
+        window.calculatePreview = function() {
+            const amount = parseFloat(document.getElementById('loanAmount').value) || 0;
+            const rate = parseFloat(document.getElementById('interestRate').value) || 0;
+            const termVal = parseInt(document.getElementById('termValue').value, 10) || 1;
+            const termUnit = document.getElementById('termUnit').value;
+            const freq = document.getElementById('paymentFrequency').value;
+            const startDate = document.getElementById('startDate').value || todayStr();
+
+            const m = computeLoanMath(amount, rate, termVal, termUnit, freq, startDate);
+            document.getElementById('previewInterest').textContent = formatMoney(m.totalInterest);
+            document.getElementById('previewTotal').textContent = formatMoney(m.totalToPay);
+            document.getElementById('previewInstallmentsCount').textContent = `${m.installmentsCount} ${m.installmentsCount === 1 ? 'cuota' : 'cuotas'}`;
+            document.getElementById('previewInstallmentAmount').textContent = formatMoney(m.installmentAmount);
+            document.getElementById('previewDueDate').textContent = `Vence: ${formatDate(m.dueDate)}`;
+        };
+
+        window.openNewLoanModal = function() {
+            document.getElementById('loanForm').reset();
+            document.getElementById('editLoanId').value = '';
+            document.getElementById('renewFromLoanId').value = '';
+            document.getElementById('renewBanner').classList.add('hidden');
+            document.getElementById('loanModalTitle').textContent = 'Registrar Nuevo Préstamo';
+            document.getElementById('saveLoanBtn').innerHTML = '<i class="fa-solid fa-check"></i><span>Guardar Préstamo</span>';
+            document.getElementById('loanAmount').value = '1000';
+            document.getElementById('interestRate').value = '10';
+            document.getElementById('interestRateSlider').value = '10';
+            document.getElementById('termValue').value = '3';
+            document.getElementById('termUnit').value = 'months';
+            document.getElementById('paymentFrequency').value = 'monthly';
+            document.getElementById('startDate').value = todayStr();
+            populateLoanWorkerSelect(currentSession?.role === 'WORKER' ? currentSession.workerId : '');
+            window.calculatePreview();
+            window.openModal('loanModal');
+        };
+
+        window.openEditLoanModal = function(loanId) {
+            const l = loans.find(x => x.id === loanId);
+            if (!l) return;
+            document.getElementById('editLoanId').value = l.id;
+            document.getElementById('renewFromLoanId').value = '';
+            document.getElementById('renewBanner').classList.add('hidden');
+            document.getElementById('loanModalTitle').textContent = `Editar Préstamo - ${l.clientName}`;
+            document.getElementById('saveLoanBtn').innerHTML = '<i class="fa-solid fa-check"></i><span>Actualizar Préstamo</span>';
+            document.getElementById('clientName').value = l.clientName || '';
+            document.getElementById('clientDocument').value = l.clientDocument || '';
+            document.getElementById('clientPhone').value = l.clientPhone || '';
+            document.getElementById('clientAddress').value = l.clientAddress || '';
+            document.getElementById('loanAmount').value = l.principal;
+            document.getElementById('interestRate').value = l.interestRate;
+            document.getElementById('interestRateSlider').value = Math.min(20, Math.max(1, l.interestRate));
+            document.getElementById('termValue').value = l.termValue || 3;
+            document.getElementById('termUnit').value = l.termUnit || 'months';
+            document.getElementById('paymentFrequency').value = l.paymentFrequency || 'monthly';
+            document.getElementById('startDate').value = l.startDate || todayStr();
+            populateLoanWorkerSelect(l.workerId || '');
+            window.calculatePreview();
+            window.openModal('loanModal');
+        };
+
+        window.openRenewModal = function(loanId) {
+            const l = loans.find(x => x.id === loanId);
+            if (!l) return;
+            document.getElementById('editLoanId').value = '';
+            document.getElementById('renewFromLoanId').value = l.id;
+            document.getElementById('renewBanner').classList.remove('hidden');
+            document.getElementById('loanModalTitle').textContent = `Renovar Préstamo - ${l.clientName}`;
+            document.getElementById('saveLoanBtn').innerHTML = '<i class="fa-solid fa-rotate"></i><span>Crear Renovación</span>';
+            document.getElementById('clientName').value = l.clientName || '';
+            document.getElementById('clientDocument').value = l.clientDocument || '';
+            document.getElementById('clientPhone').value = l.clientPhone || '';
+            document.getElementById('clientAddress').value = l.clientAddress || '';
+            document.getElementById('loanAmount').value = l.principal;
+            document.getElementById('interestRate').value = l.interestRate;
+            document.getElementById('interestRateSlider').value = Math.min(20, Math.max(1, l.interestRate));
+            document.getElementById('termValue').value = l.termValue || 3;
+            document.getElementById('termUnit').value = l.termUnit || 'months';
+            document.getElementById('paymentFrequency').value = l.paymentFrequency || 'monthly';
+            document.getElementById('startDate').value = todayStr();
+            populateLoanWorkerSelect(l.workerId || '');
+            window.calculatePreview();
+            window.openModal('loanModal');
+        };
+
+        window.saveLoan = async function(event) {
+            event.preventDefault();
+            const editId = document.getElementById('editLoanId').value;
+            const renewFromId = document.getElementById('renewFromLoanId').value;
+
+            const principal = parseFloat(document.getElementById('loanAmount').value);
+            const interestRate = parseFloat(document.getElementById('interestRate').value);
+            const termValue = parseInt(document.getElementById('termValue').value, 10);
+            const termUnit = document.getElementById('termUnit').value;
+            const paymentFrequency = document.getElementById('paymentFrequency').value;
+            const startDate = document.getElementById('startDate').value;
+            const workerId = currentSession.role === 'WORKER' ? currentSession.workerId : (document.getElementById('loanWorkerId').value || null);
+
+            const m = computeLoanMath(principal, interestRate, termValue, termUnit, paymentFrequency, startDate);
+
+            const clientData = {
+                clientName: document.getElementById('clientName').value.trim(),
+                clientDocument: document.getElementById('clientDocument').value.trim(),
+                clientPhone: document.getElementById('clientPhone').value.trim(),
+                clientAddress: document.getElementById('clientAddress').value.trim(),
+                workerId, principal, interestRate, termValue, termUnit, paymentFrequency, startDate,
+                dueDate: m.dueDate, totalInterest: m.totalInterest, totalToPay: m.totalToPay,
+                installmentsCount: m.installmentsCount, installmentAmount: m.installmentAmount, stepDays: m.stepDays
+            };
+
+            if (editId) {
+                const existing = loans.find(l => l.id === editId);
+                if (existing) await saveLoanRecord({ ...existing, ...clientData });
+                showToast('Préstamo actualizado correctamente', 'success');
+            } else {
+                const newLoan = {
+                    id: 'ln_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+                    ...clientData,
+                    payments: [],
+                    settled: false,
+                    renewed: false,
+                    createdAt: new Date().toISOString()
+                };
+                if (renewFromId) {
+                    const prev = loans.find(l => l.id === renewFromId);
+                    if (prev) await saveLoanRecord({ ...prev, renewed: true, settled: true });
+                }
+                await saveLoanRecord(newLoan);
+                showToast(renewFromId ? 'Préstamo renovado con éxito' : 'Préstamo registrado con éxito', 'success');
+            }
+
+            window.closeModal('loanModal');
+            window.refreshUI();
+        };
+
+        // --- MODAL DE ABONOS Y RECIBO WHATSAPP ---
+        let activePaymentLoanId = null;
+
+        window.openPaymentModal = function(loanId) {
+            const l = loans.find(x => x.id === loanId);
+            if (!l) return;
+            activePaymentLoanId = loanId;
+            const st = getLoanStatus(l);
+            const monthlyInt = l.principal * (l.interestRate / 100);
+
+            document.getElementById('paymentLoanId').value = l.id;
+            document.getElementById('payClientName').textContent = l.clientName;
+            document.getElementById('payClientDoc').textContent = l.clientDocument || '-';
+            document.getElementById('payPendingPrincipal').textContent = formatMoney(Math.max(0, l.principal - st.capitalPaid));
+            document.getElementById('payMonthlyInterest').textContent = formatMoney(monthlyInt);
+            document.getElementById('paySuggestedInstallment').textContent = formatMoney(l.installmentAmount);
+            document.getElementById('payRemainingBalance').textContent = formatMoney(st.remaining);
+            document.getElementById('settleInterestAmountLabel').textContent = formatMoney(monthlyInt);
+            document.getElementById('paymentDate').value = todayStr();
+            document.getElementById('paymentNote').value = '';
+            document.getElementById('settleIncludeInterest').checked = false;
+
+            document.getElementById('btnFillInstallment').onclick = () => {
+                document.getElementById('paymentAmount').value = Math.min(l.installmentAmount, st.remaining).toFixed(2);
+            };
+            document.getElementById('btnFillFull').onclick = () => {
+                document.getElementById('paymentAmount').value = st.remaining.toFixed(2);
+            };
+
+            window.selectPaymentType('CAPITAL');
+            window.openModal('paymentModal');
+        };
+
+        window.selectPaymentType = function(type) {
+            document.getElementById('paymentType').value = type;
+            const btnCap = document.getElementById('payTypeBtnCapital');
+            const btnInt = document.getElementById('payTypeBtnInterest');
+            const btnSet = document.getElementById('payTypeBtnSettle');
+            const info = document.getElementById('payTypeInfoBox');
+            const settleBox = document.getElementById('settleOptionsBox');
+            const quickBtns = document.getElementById('payQuickFillBtns');
+
+            const inactive = 'py-2.5 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold text-[11px] flex flex-col items-center gap-1 transition';
+            btnCap.className = inactive; btnInt.className = inactive; btnSet.className = inactive;
+
+            if (type === 'CAPITAL') {
+                btnCap.className = 'py-2.5 px-2 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-800 font-bold text-[11px] flex flex-col items-center gap-1 transition';
+                info.innerHTML = '<i class="fa-solid fa-circle-info mr-1"></i> Reduce el saldo pendiente / capital del préstamo normalmente.';
+                info.className = 'p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-[11px] text-emerald-800';
+                settleBox.classList.add('hidden');
+                quickBtns.classList.remove('hidden');
+            } else if (type === 'INTEREST') {
+                btnInt.className = 'py-2.5 px-2 rounded-xl border-2 border-purple-600 bg-purple-50 text-purple-800 font-bold text-[11px] flex flex-col items-center gap-1 transition';
+                info.innerHTML = '<i class="fa-solid fa-circle-info mr-1"></i> Registra ganancia por interés sin descontar el capital adeudado.';
+                info.className = 'p-3 rounded-xl bg-purple-50/70 border border-purple-200 text-[11px] text-purple-800';
+                settleBox.classList.add('hidden');
+                quickBtns.classList.add('hidden');
+            } else {
+                btnSet.className = 'py-2.5 px-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 font-bold text-[11px] flex flex-col items-center gap-1 transition';
+                info.innerHTML = '<i class="fa-solid fa-circle-info mr-1"></i> Cierra el préstamo cobrando el capital pendiente.';
+                info.className = 'p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 text-[11px] text-indigo-800';
+                settleBox.classList.remove('hidden');
+                quickBtns.classList.add('hidden');
+            }
+            window.updatePaymentTypeAmount();
+        };
+
+        window.updatePaymentTypeAmount = function() {
+            const l = loans.find(x => x.id === activePaymentLoanId);
+            if (!l) return;
+            const st = getLoanStatus(l);
+            const type = document.getElementById('paymentType').value;
+            const monthlyInt = l.principal * (l.interestRate / 100);
+            const input = document.getElementById('paymentAmount');
+
+            if (type === 'CAPITAL') {
+                input.value = Math.min(l.installmentAmount, st.remaining).toFixed(2);
+            } else if (type === 'INTEREST') {
+                input.value = monthlyInt.toFixed(2);
+            } else {
+                const pendingCap = Math.max(0, l.principal - st.capitalPaid);
+                const includeInt = document.getElementById('settleIncludeInterest').checked;
+                input.value = (pendingCap + (includeInt ? monthlyInt : 0)).toFixed(2);
+            }
+        };
+
+        window.submitPayment = async function(event) {
+            event.preventDefault();
+            const loanId = document.getElementById('paymentLoanId').value;
+            const l = loans.find(x => x.id === loanId);
+            if (!l) return;
+
+            const type = document.getElementById('paymentType').value;
+            const amount = parseFloat(document.getElementById('paymentAmount').value);
+            const date = document.getElementById('paymentDate').value || todayStr();
+            const note = document.getElementById('paymentNote').value.trim();
+
+            if (!amount || amount <= 0) { showToast('Ingresa un monto válido', 'error'); return; }
+
+            const payment = {
+                id: 'pay_' + Date.now() + '_' + Math.random().toString(36).substring(2, 5),
+                amount, date, type, note,
+                workerId: currentSession?.workerId || l.workerId || null,
+                createdAt: new Date().toISOString()
+            };
+
+            const payments = Array.isArray(l.payments) ? [...l.payments, payment] : [payment];
+            const updatedLoan = { ...l, payments, settled: type === 'SETTLE' ? true : Boolean(l.settled) };
+            await saveLoanRecord(updatedLoan);
+
+            window.closeModal('paymentModal');
+            window.refreshUI();
+
+            const stAfter = getLoanStatus(updatedLoan);
+            const typeText = type === 'INTEREST' ? 'Solo Interés' : type === 'SETTLE' ? 'Liquidación Total' : 'Cuota / Capital';
+
+            document.getElementById('receiptDetailsBox').innerHTML = `
+                <div class="flex justify-between"><span class="text-slate-500">Cliente:</span><strong class="text-slate-900">${escapeHtml(l.clientName)}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Fecha:</span><strong>${formatDate(date)}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Concepto:</span><strong>${typeText}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Monto Pagado:</span><strong class="text-emerald-600">${formatMoney(amount)}</strong></div>
+                <div class="flex justify-between border-t border-slate-200 pt-1.5"><span class="text-slate-600 font-semibold">Saldo Restante:</span><strong class="text-rose-600">${formatMoney(stAfter.remaining)}</strong></div>
+            `;
+
+            document.getElementById('sendReceiptWhatsappBtn').onclick = () => {
+                const phone = (l.clientPhone || '').replace(/\D/g, '');
+                const msg = `*Comprobante de Pago - ${appName}*\n` +
+                    `👤 Cliente: *${l.clientName}*\n` +
+                    `📅 Fecha: ${formatDate(date)}\n` +
+                    `🏷️ Concepto: ${typeText}\n` +
+                    `✅ Monto pagado: *${formatMoney(amount)}*\n` +
+                    `⏳ Nuevo saldo: *${formatMoney(stAfter.remaining)}*\n` +
+                    `${note ? `📝 Nota: ${note}\n` : ''}` +
+                    `¡Gracias por su pago!`;
+                window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+            };
+
+            window.openModal('receiptModal');
+        };
+
+        // --- DETALLE, CALENDARIO DE CUOTAS E HISTORIAL ---
+        window.openDetailsModal = function(loanId) {
+            const l = loans.find(x => x.id === loanId);
+            if (!l) return;
+            const st = getLoanStatus(l);
+
+            document.getElementById('detailClientName').textContent = l.clientName;
+            document.getElementById('detailClientPhone').textContent = `${l.clientPhone} • ${l.clientAddress}`;
+            document.getElementById('detailClientIdentityBox').innerHTML = `
+                <div class="flex flex-wrap justify-between gap-2">
+                    <span><strong>DNI/Cédula:</strong> ${escapeHtml(l.clientDocument || '-')}</span>
+                    <span><strong>Cobrador:</strong> ${escapeHtml(getWorkerName(l.workerId))}</span>
+                </div>
+                <div><strong>Dirección:</strong> ${escapeHtml(l.clientAddress || '-')}</div>
+            `;
+            document.getElementById('detailSummaryGrid').innerHTML = `
+                <div><span class="text-slate-400 block">Capital</span><strong class="text-slate-800">${formatMoney(l.principal)}</strong></div>
+                <div><span class="text-slate-400 block">Interés (${l.interestRate}%)</span><strong class="text-purple-700">${formatMoney(l.totalInterest)}</strong></div>
+                <div><span class="text-slate-400 block">Total Contrato</span><strong class="text-slate-900">${formatMoney(l.totalToPay)}</strong></div>
+                <div><span class="text-slate-400 block">Pagado</span><strong class="text-emerald-600">${formatMoney(st.totalPaid)}</strong></div>
+                <div><span class="text-slate-400 block">Pendiente</span><strong class="text-rose-600">${formatMoney(st.remaining)}</strong></div>
+                <div><span class="text-slate-400 block">Estado</span><strong class="text-slate-800">${st.label}</strong></div>
+            `;
+
+            // Calendario de cuotas
+            const count = l.installmentsCount || 1;
+            const step = l.stepDays || (l.paymentFrequency === 'daily' ? 1 : l.paymentFrequency === 'weekly' ? 7 : l.paymentFrequency === 'biweekly' ? 15 : 30);
+            const today = todayStr();
+            const paidInstallments = st.isPaid ? count : Math.floor((st.capitalPaid + 0.01) / (l.installmentAmount || 1));
+
+            document.getElementById('detailScheduleCount').textContent = `${count} cuotas`;
+            let schedHtml = '';
+            for (let i = 1; i <= count; i++) {
+                const dateDue = addDays(l.startDate || today, step * i);
+                let sLabel = 'Pendiente', sClass = 'bg-slate-100 text-slate-600';
+                if (i <= paidInstallments) { sLabel = 'Pagada'; sClass = 'bg-emerald-100 text-emerald-700'; }
+                else if (dateDue < today) { sLabel = 'Atrasada'; sClass = 'bg-rose-100 text-rose-700'; }
+                schedHtml += `<div class="px-3 py-2 flex items-center justify-between text-xs">
+                    <span class="font-semibold text-slate-700">Cuota ${i} &mdash; ${formatDate(dateDue)}</span>
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-slate-800">${formatMoney(l.installmentAmount)}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${sClass}">${sLabel}</span>
+                    </div>
+                </div>`;
+            }
+            document.getElementById('installmentScheduleList').innerHTML = schedHtml;
+
+            // Historial de abonos
+            const payments = Array.isArray(l.payments) ? l.payments : [];
+            document.getElementById('detailPaymentCount').textContent = `${payments.length} pagos`;
+            const histEl = document.getElementById('paymentHistoryList');
+            if (payments.length === 0) {
+                histEl.innerHTML = '<div class="p-4 text-center text-xs text-slate-400">Aún no se han registrado pagos.</div>';
+            } else {
+                histEl.innerHTML = [...payments].reverse().map(p => {
+                    const tLabel = p.type === 'INTEREST' ? 'Solo Interés' : p.type === 'SETTLE' ? 'Liquidación' : 'Cuota/Capital';
+                    return `<div class="px-3 py-2.5 flex items-center justify-between text-xs">
+                        <div>
+                            <div class="font-bold text-slate-800">${formatMoney(p.amount)} <span class="font-normal text-slate-500">(${tLabel})</span></div>
+                            <div class="text-[11px] text-slate-400">${formatDate(p.date)}${p.note ? ` • ${escapeHtml(p.note)}` : ''}</div>
+                        </div>
+                        <button onclick="window.deletePayment('${l.id}', '${p.id}')" title="Eliminar abono" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white transition"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>`;
+                }).join('');
+            }
+
+            document.getElementById('detailWhatsappBtn').onclick = () => window.sendWhatsApp(l.id);
+            document.getElementById('detailMapBtn').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.clientAddress || '')}`;
+            window.openModal('detailsModal');
+        };
+
+        window.deletePayment = async function(loanId, paymentId) {
+            const l = loans.find(x => x.id === loanId);
+            if (!l) return;
+            const payments = (l.payments || []).filter(p => p.id !== paymentId);
+            const hasSettle = payments.some(p => p.type === 'SETTLE');
+            await saveLoanRecord({ ...l, payments, settled: l.renewed ? true : hasSettle });
+            window.refreshUI();
+            window.openDetailsModal(loanId);
+            showToast('Abono eliminado y saldo recalculado', 'info');
+        };
+
+        // --- CIERRE / CUADRE DE CAJA (DIARIO, SEMANAL, MENSUAL + PDF) ---
+        window.openDailyCloseModal = function() {
+            document.getElementById('dailyCloseDate').value = todayStr();
+            window.setClosePeriod(closePeriod);
+            window.openModal('dailyCloseModal');
+        };
+
+        window.setClosePeriod = function(period) {
+            closePeriod = period;
+            document.querySelectorAll('.close-period-btn').forEach(btn => {
+                if (btn.dataset.period === period) {
+                    btn.className = 'close-period-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-emerald-700 shadow-sm';
+                } else {
+                    btn.className = 'close-period-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600';
+                }
+            });
+            window.renderDailyClose();
+        };
+
+        function getCloseDateRange() {
+            const refStr = document.getElementById('dailyCloseDate')?.value || todayStr();
+            const d = new Date(refStr + 'T12:00:00');
+            if (closePeriod === 'DAY') {
+                return { start: refStr, end: refStr, label: `Fecha: ${formatDate(refStr)}` };
+            }
+            if (closePeriod === 'WEEK') {
+                const day = d.getDay();
+                const diffToMon = day === 0 ? -6 : 1 - day;
+                const mon = new Date(d); mon.setDate(d.getDate() + diffToMon);
+                const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+                const toIso = (dt) => `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+                const s = toIso(mon), e = toIso(sun);
+                return { start: s, end: e, label: `Semana: ${formatDate(s)} al ${formatDate(e)}` };
+            }
+            const start = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-01`;
+            const last = new Date(d.getFullYear(), d.getMonth() + 1, 0);
+            const end = `${last.getFullYear()}-${String(last.getMonth()+1).padStart(2,'0')}-${String(last.getDate()).padStart(2,'0')}`;
+            return { start, end, label: `Mes: ${formatDate(start)} al ${formatDate(end)}` };
+        }
+
+        function collectCloseData() {
+            const range = getCloseDateRange();
+            const visible = getVisibleLoans();
+            const rows = [];
+            let total = 0, cap = 0, intOnly = 0, settle = 0;
+            const byWorker = {};
+
+            visible.forEach(l => {
+                (l.payments || []).forEach(p => {
+                    if (p.date >= range.start && p.date <= range.end) {
+                        const amt = Number(p.amount) || 0;
+                        total += amt;
+                        if (p.type === 'INTEREST') intOnly += amt;
+                        else if (p.type === 'SETTLE') settle += amt;
+                        else cap += amt;
+
+                        const wName = getWorkerName(p.workerId || l.workerId);
+                        if (!byWorker[wName]) byWorker[wName] = { total: 0, count: 0 };
+                        byWorker[wName].total += amt;
+                        byWorker[wName].count++;
+
+                        rows.push({ date: p.date, client: l.clientName, worker: wName, type: p.type, amount: amt, note: p.note || '' });
+                    }
+                });
+            });
+
+            return { range, rows, total, cap, intOnly, settle, byWorker };
+        }
+
+        window.renderDailyClose = function() {
+            const data = collectCloseData();
+            document.getElementById('dailyClosePeriodLabel').textContent = `Total Recaudado (${data.range.label})`;
+            document.getElementById('dailyCloseTotal').textContent = formatMoney(data.total);
+            document.getElementById('dailyCloseCount').textContent = `${data.rows.length} pagos`;
+            document.getElementById('dailyCloseCapital').textContent = formatMoney(data.cap);
+            document.getElementById('dailyCloseInterest').textContent = formatMoney(data.intOnly);
+            document.getElementById('dailyCloseSettle').textContent = formatMoney(data.settle);
+
+            const box = document.getElementById('dailyCloseByWorker');
+            const entries = Object.entries(data.byWorker);
+            if (entries.length === 0) {
+                box.innerHTML = '<div class="p-4 text-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl">Sin pagos registrados en este periodo.</div>';
+            } else {
+                box.innerHTML = entries.map(([name, info]) => `
+                    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-xs">
+                        <div><strong class="text-slate-800">${escapeHtml(name)}</strong><span class="text-slate-400 ml-1">(${info.count} pagos)</span></div>
+                        <strong class="text-emerald-700">${formatMoney(info.total)}</strong>
+                    </div>`).join('');
+            }
+        };
+
+        window.copyDailyCloseSummary = function() {
+            const data = collectCloseData();
+            let text = `*Cuadre de Caja - ${appName}*\n${data.range.label}\n` +
+                `💰 Total: *${formatMoney(data.total)}* (${data.rows.length} pagos)\n` +
+                `• Cuota/Capital: ${formatMoney(data.cap)}\n` +
+                `• Solo Interés: ${formatMoney(data.intOnly)}\n` +
+                `• Liquidaciones: ${formatMoney(data.settle)}\n`;
+            const entries = Object.entries(data.byWorker);
+            if (entries.length > 0) {
+                text += `\n*Por Cobrador:*\n` + entries.map(([n, i]) => `- ${n}: ${formatMoney(i.total)} (${i.count})`).join('\n');
+            }
+            navigator.clipboard?.writeText(text).then(() => showToast('Resumen copiado para WhatsApp', 'success'))
+                .catch(() => showToast('No se pudo copiar automáticamente', 'error'));
+        };
+
+        window.exportDailyClosePDF = function() {
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                showToast('La librería PDF no está disponible', 'error');
+                return;
+            }
+            const data = collectCloseData();
+            const docPdf = new window.jspdf.jsPDF();
+            docPdf.setFontSize(16);
+            docPdf.text(`${appName} - Cuadre de Caja`, 14, 18);
+            docPdf.setFontSize(10);
+            docPdf.text(data.range.label, 14, 25);
+            docPdf.text(`Total Recaudado: ${formatMoney(data.total)} (${data.rows.length} pagos)`, 14, 32);
+            docPdf.text(`Cuota/Capital: ${formatMoney(data.cap)} | Solo Interes: ${formatMoney(data.intOnly)} | Liquidaciones: ${formatMoney(data.settle)}`, 14, 38);
+
+            if (docPdf.autoTable) {
+                docPdf.autoTable({
+                    startY: 45,
+                    head: [['Fecha', 'Cliente', 'Cobrador', 'Tipo', 'Monto']],
+                    body: data.rows.map(r => [
+                        formatDate(r.date),
+                        r.client,
+                        r.worker,
+                        r.type === 'INTEREST' ? 'Solo Interes' : r.type === 'SETTLE' ? 'Liquidacion' : 'Cuota/Capital',
+                        formatMoney(r.amount)
+                    ])
+                });
+            }
+            docPdf.save(`Cuadre_${appName.replace(/\s+/g, '_')}_${data.range.start}.pdf`);
+            showToast('PDF descargado correctamente', 'success');
         };
 
         // --- TRABAJADORES ---
@@ -1245,1013 +2099,6 @@
             await saveConfigSettings();
             window.closeModal('adminSettingsModal');
             showToast('Configuración guardada correctamente', 'success');
-        };
-
-        function populateWorkerFilterDropdown() {
-            const select = document.getElementById('workerFilterSelect');
-            if (!select) return;
-            const prev = select.value;
-            select.innerHTML = `<option value="ALL">Todos (${workers.length})</option>
-                <option value="ADMIN_DIRECT">Directos Admin</option>` +
-                workers.map(w => `<option value="${w.id}">${escapeHtml(w.name)}</option>`).join('');
-            if ([...select.options].some(o => o.value === prev)) select.value = prev;
-        }
-
-        function getWorkerNameById(workerId) {
-            if (!workerId || workerId === 'ADMIN_DIRECT') return 'Admin';
-            const w = workers.find(x => x.id === workerId);
-            return w ? w.name : 'Ex-trabajador';
-        }
-
-        function getVisibleLoans() {
-            if (!currentSession) return [];
-            if (currentSession.role === 'WORKER') return loans.filter(l => l.workerId === currentSession.workerId);
-            const f = document.getElementById('workerFilterSelect').value;
-            if (f === 'ALL') return loans;
-            if (f === 'ADMIN_DIRECT') return loans.filter(l => !l.workerId || l.workerId === 'ADMIN_DIRECT');
-            return loans.filter(l => l.workerId === f);
-        }
-
-        // --- MONEDA Y CÁLCULOS ---
-        window.changeCurrency = async function(code) {
-            currentCurrency = code;
-            syncCurrencySelectors();
-            await saveConfigSettings();
-            window.calculatePreview();
-            window.refreshUI();
-            showToast(`Moneda cambiada a ${code}`, 'info');
-        };
-
-        function formatMoney(amount) {
-            const cfg = currencyConfigs[currentCurrency] || currencyConfigs.EUR;
-            return new Intl.NumberFormat(cfg.locale, { style: 'currency', currency: cfg.code, minimumFractionDigits: 2 }).format(amount || 0);
-        }
-
-        function formatDate(dateStr) {
-            if (!dateStr) return '-';
-            const [y, m, d] = dateStr.split('-');
-            return `${d}/${m}/${y}`;
-        }
-
-        function computeLoanMath({ amount, interestRate, termValue, termUnit, paymentFrequency, startDate }) {
-            const principal = parseFloat(amount) || 0;
-            const monthlyRate = (parseFloat(interestRate) || 0) / 100;
-            const duration = parseInt(termValue) || 1;
-
-            let equivalentMonths = duration, totalDays = duration * 30;
-            if (termUnit === 'days') { equivalentMonths = duration / 30; totalDays = duration; }
-            else if (termUnit === 'weeks') { equivalentMonths = (duration * 7) / 30; totalDays = duration * 7; }
-
-            const totalInterest = +(principal * monthlyRate * equivalentMonths).toFixed(2);
-            const totalPayable = +(principal + totalInterest).toFixed(2);
-
-            let freqDays = 30;
-            if (paymentFrequency === 'daily') freqDays = 1;
-            else if (paymentFrequency === 'weekly') freqDays = 7;
-            else if (paymentFrequency === 'biweekly') freqDays = 15;
-
-            const installmentsCount = Math.max(1, Math.round(totalDays / freqDays));
-            const installmentAmount = +(totalPayable / installmentsCount).toFixed(2);
-
-            const start = startDate ? new Date(startDate + 'T00:00:00') : new Date();
-            const due = new Date(start);
-            if (termUnit === 'days') due.setDate(due.getDate() + duration);
-            else if (termUnit === 'weeks') due.setDate(due.getDate() + duration * 7);
-            else due.setMonth(due.getMonth() + duration);
-
-            return {
-                principal, interestRate: parseFloat(interestRate) || 0, termValue: duration, termUnit,
-                paymentFrequency, startDate, dueDate: due.toISOString().split('T')[0],
-                totalInterest, totalPayable, installmentsCount, installmentAmount
-            };
-        }
-
-        function getLoanStatus(loan) {
-            const payments = loan.payments || [];
-            const totalPaid = payments.reduce((sum, p) => sum + p.amount, 0);
-            const capitalPaid = payments
-                .filter(p => p.type !== 'INTEREST')
-                .reduce((sum, p) => sum + p.amount, 0);
-            const interestOnlyPaid = payments
-                .filter(p => p.type === 'INTEREST')
-                .reduce((sum, p) => sum + p.amount, 0);
-
-            const monthlyInterest = +(loan.principal * (loan.interestRate / 100)).toFixed(2);
-            const remaining = Math.max(0, +(loan.totalPayable - capitalPaid).toFixed(2));
-            const pendingPrincipal = Math.max(0, +(loan.principal - Math.min(loan.principal, capitalPaid)).toFixed(2));
-
-            if (loan.settled || remaining <= 0.01 || loan.renewed) {
-                let label = 'Pagado';
-                if (loan.renewed) label = 'Renovado';
-                else if (loan.settled) label = 'Pagado / Liquidado';
-                return {
-                    code: 'PAID',
-                    label,
-                    badgeClass: 'bg-emerald-100 text-emerald-700 border-emerald-200',
-                    dotClass: 'bg-emerald-500',
-                    totalPaid,
-                    capitalPaid,
-                    interestOnlyPaid,
-                    monthlyInterest,
-                    pendingPrincipal: 0,
-                    remaining: 0
-                };
-            }
-            const todayStr = new Date().toISOString().split('T')[0];
-            if (loan.dueDate < todayStr) {
-                const diffMs = new Date(todayStr + 'T00:00:00') - new Date(loan.dueDate + 'T00:00:00');
-                const overdueDays = Math.max(1, Math.round(diffMs / 86400000));
-                return {
-                    code: 'OVERDUE',
-                    label: 'Vencido',
-                    overdueDays,
-                    badgeClass: 'bg-rose-100 text-rose-700 border-rose-200',
-                    dotClass: 'bg-rose-500',
-                    totalPaid,
-                    capitalPaid,
-                    interestOnlyPaid,
-                    monthlyInterest,
-                    pendingPrincipal,
-                    remaining
-                };
-            }
-            return {
-                code: 'UP_TO_DATE',
-                label: 'Al día',
-                overdueDays: 0,
-                badgeClass: 'bg-blue-100 text-blue-700 border-blue-200',
-                dotClass: 'bg-blue-500',
-                totalPaid,
-                capitalPaid,
-                interestOnlyPaid,
-                monthlyInterest,
-                pendingPrincipal,
-                remaining
-            };
-        }
-
-        // --- RENDERIZADO DUAL (TARJETAS MÓVIL + TABLA ESCRITORIO) ---
-        window.refreshUI = function() {
-            if (!currentSession) return;
-            const visible = getVisibleLoans();
-            updateDashboard(visible);
-            window.renderLoans(visible);
-        };
-
-        function updateDashboard(visible) {
-            let cap = 0, int = 0, col = 0, pen = 0, act = 0, ov = 0, comp = 0;
-            visible.forEach(l => {
-                const st = getLoanStatus(l);
-                cap += l.principal;
-                int += l.totalInterest + st.interestOnlyPaid;
-                col += st.totalPaid;
-                pen += st.remaining;
-                if (st.code === 'PAID') comp++; else { act++; if (st.code === 'OVERDUE') ov++; }
-            });
-            document.getElementById('statCapital').textContent = formatMoney(cap);
-            document.getElementById('statInterest').textContent = formatMoney(int);
-            document.getElementById('statCollected').textContent = formatMoney(col);
-            document.getElementById('statPendingSub').textContent = `Por cobrar: ${formatMoney(pen)}`;
-            document.getElementById('statActiveCount').textContent = act;
-            document.getElementById('statCompletedSub').textContent = `${comp} finalizado${comp === 1 ? '' : 's'}`;
-            const ovBadge = document.getElementById('statOverdueBadge');
-            if (ov > 0) { ovBadge.textContent = `${ov} vencido${ov === 1 ? '' : 's'}`; ovBadge.classList.remove('hidden'); }
-            else ovBadge.classList.add('hidden');
-        }
-
-        window.setFilter = function(filter) {
-            currentFilter = filter;
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.classList.toggle('bg-white', btn.dataset.filter === filter);
-                btn.classList.toggle('text-slate-900', btn.dataset.filter === filter);
-                btn.classList.toggle('shadow-sm', btn.dataset.filter === filter);
-                btn.classList.toggle('text-slate-600', btn.dataset.filter !== filter);
-            });
-            window.refreshUI();
-        };
-
-        window.renderLoans = function(baseLoans = null) {
-            const source = baseLoans || getVisibleLoans();
-            const q = document.getElementById('searchInput').value.toLowerCase().trim();
-            const tbody = document.getElementById('loansTableBody');
-            const mobileWrap = document.getElementById('loansMobileCards');
-            const emptyState = document.getElementById('emptyState');
-            const isAdmin = currentSession && currentSession.role === 'ADMIN';
-            const freqLabels = { daily: 'Diario', weekly: 'Semanal', biweekly: 'Quincenal', monthly: 'Mensual' };
-
-            document.querySelectorAll('.admin-col').forEach(c => c.classList.toggle('hidden', !isAdmin));
-
-            const filtered = source.filter(l => {
-                const match = l.clientName.toLowerCase().includes(q) ||
-                    l.clientPhone.toLowerCase().includes(q) ||
-                    (l.clientDocument || '').toLowerCase().includes(q) ||
-                    (l.clientAddress || '').toLowerCase().includes(q);
-                if (!match) return false;
-                const st = getLoanStatus(l);
-                const todayStr = new Date().toISOString().split('T')[0];
-                if (currentFilter === 'ALL') return true;
-                if (currentFilter === 'DUE_TODAY') return st.code !== 'PAID' && l.dueDate <= todayStr;
-                if (currentFilter === 'ACTIVE') return st.code !== 'PAID';
-                return st.code === currentFilter;
-            });
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = ''; mobileWrap.innerHTML = '';
-                emptyState.classList.remove('hidden'); return;
-            }
-            emptyState.classList.add('hidden');
-
-            // 1. Renderizar Tarjetas Móvil
-            mobileWrap.innerHTML = filtered.map(l => {
-                const st = getLoanStatus(l);
-                const pct = Math.min(100, Math.round((st.totalPaid / l.totalPayable) * 100));
-                const isPaid = st.code === 'PAID';
-                const mapUrl = l.clientAddress ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.clientAddress)}` : '';
-
-                return `
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-                    <div class="flex items-start justify-between gap-2">
-                        <div class="min-w-0">
-                            <h3 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(l.clientName)}</h3>
-                            <p class="text-[11px] text-slate-500 mt-0.5">
-                                <i class="fa-solid fa-id-card mr-1"></i>${escapeHtml(l.clientDocument || '-')} &bull; ${escapeHtml(l.clientPhone)}
-                            </p>
-                            ${l.clientAddress ? `<a href="${mapUrl}" target="_blank" class="text-[11px] text-brand-600 hover:underline mt-0.5 inline-flex items-center gap-1"><i class="fa-solid fa-location-dot text-rose-500"></i> ${escapeHtml(l.clientAddress)}</a>` : ''}
-                        </div>
-                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${st.badgeClass}">
-                            <span class="w-1.5 h-1.5 rounded-full ${st.dotClass}"></span>${st.label}${st.overdueDays > 0 ? ` (${st.overdueDays}d)` : ''}
-                        </span>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-2 bg-white p-2.5 rounded-xl border border-slate-200 text-center">
-                        <div><span class="text-[10px] text-slate-400 block">Total</span><span class="text-xs font-bold text-slate-800">${formatMoney(l.totalPayable)}</span></div>
-                        <div><span class="text-[10px] text-slate-400 block">Resta</span><span class="text-xs font-bold text-rose-600">${formatMoney(st.remaining)}</span></div>
-                        <div><span class="text-[10px] text-slate-400 block">Cuota</span><span class="text-xs font-bold text-brand-600">${formatMoney(l.installmentAmount)}</span></div>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between text-[11px] mb-1">
-                            <span class="text-emerald-600 font-semibold">Pagado: ${formatMoney(st.totalPaid)} (${pct}%)</span>
-                            <span class="text-slate-400">Vence: ${formatDate(l.dueDate)}</span>
-                        </div>
-                        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-                            <div class="h-full ${isPaid ? 'bg-emerald-500' : 'bg-brand-600'} rounded-full" style="width:${pct}%"></div>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-wrap gap-1.5 pt-1">
-                        ${!isPaid ? `<button onclick="window.openPaymentModal('${l.id}')" class="flex-1 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-1"><i class="fa-solid fa-dollar-sign"></i> Abonar</button>` : ''}
-                        <button onclick="window.openEditLoanModal('${l.id}')" class="py-2 px-3 rounded-xl bg-indigo-100 text-indigo-700 text-xs font-bold" title="Editar"><i class="fa-solid fa-pen"></i></button>
-                        <button onclick="window.openRenewModal('${l.id}')" class="py-2 px-3 rounded-xl bg-amber-100 text-amber-800 text-xs font-bold" title="Renovar"><i class="fa-solid fa-rotate"></i></button>
-                        <button onclick="window.openDetailsModal('${l.id}')" class="py-2 px-3 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold" title="Ver Detalle"><i class="fa-solid fa-eye"></i></button>
-                        <button onclick="window.sendWhatsApp('${l.id}')" class="py-2 px-3 rounded-xl bg-green-600 text-white text-xs font-bold" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
-                        ${isAdmin ? `<button onclick="window.confirmDeleteLoan('${l.id}')" class="py-2 px-3 rounded-xl bg-rose-100 text-rose-700 text-xs font-bold" title="Eliminar"><i class="fa-solid fa-trash-can"></i></button>` : ''}
-                    </div>
-                </div>`;
-            }).join('');
-
-            // 2. Renderizar Tabla Escritorio
-            tbody.innerHTML = filtered.map(l => {
-                const st = getLoanStatus(l);
-                const pct = Math.min(100, Math.round((st.totalPaid / l.totalPayable) * 100));
-                const isPaid = st.code === 'PAID';
-                const mapUrl = l.clientAddress ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.clientAddress)}` : '';
-
-                return `
-                <tr class="hover:bg-slate-50/90 transition">
-                    <td class="py-3.5 px-4 max-w-[260px]">
-                        <div class="font-bold text-slate-900">${escapeHtml(l.clientName)}</div>
-                        <div class="text-xs text-slate-500 mt-0.5"><i class="fa-solid fa-id-card mr-1 text-[10px]"></i>${escapeHtml(l.clientDocument || '-')} &bull; ${escapeHtml(l.clientPhone)}</div>
-                        ${l.clientAddress ? `<a href="${mapUrl}" target="_blank" class="text-[11px] text-slate-500 hover:text-brand-600 mt-0.5 inline-flex items-center gap-1"><i class="fa-solid fa-location-dot text-rose-500"></i> ${escapeHtml(l.clientAddress)}</a>` : ''}
-                    </td>
-                    ${isAdmin ? `<td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700">${escapeHtml(getWorkerNameById(l.workerId))}</span></td>` : ''}
-                    <td class="py-3.5 px-4">
-                        <div class="font-semibold text-slate-800">${formatMoney(l.principal)} <span class="text-xs text-purple-600">(+${l.interestRate}%)</span></div>
-                        <div class="text-xs text-slate-500">Total: ${formatMoney(l.totalPayable)}</div>
-                    </td>
-                    <td class="py-3.5 px-4 min-w-[160px]">
-                        <div class="flex justify-between text-xs mb-1">
-                            <span class="font-semibold text-emerald-600">${formatMoney(st.totalPaid)}</span>
-                            <span class="text-slate-500">Resta: ${formatMoney(st.remaining)}</span>
-                        </div>
-                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                            <div class="h-full ${isPaid ? 'bg-emerald-500' : 'bg-brand-600'} rounded-full" style="width:${pct}%"></div>
-                        </div>
-                    </td>
-                    <td class="py-3.5 px-4">
-                        <div class="font-bold text-slate-800">${formatMoney(l.installmentAmount)}</div>
-                        <div class="text-xs text-slate-500">${l.installmentsCount}x &bull; ${freqLabels[l.paymentFrequency]}</div>
-                    </td>
-                    <td class="py-3.5 px-4 text-xs font-semibold text-slate-700">${formatDate(l.dueDate)}</td>
-                    <td class="py-3.5 px-4">
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${st.badgeClass}">
-                            <span class="w-1.5 h-1.5 rounded-full ${st.dotClass}"></span>${st.label}${st.overdueDays > 0 ? ` (${st.overdueDays}d mora)` : ''}
-                        </span>
-                    </td>
-                    <td class="py-3.5 px-4 text-right whitespace-nowrap">
-                        <div class="inline-flex items-center gap-1">
-                            ${!isPaid ? `<button onclick="window.openPaymentModal('${l.id}')" title="Abonar" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"><i class="fa-solid fa-dollar-sign mr-1"></i>Abonar</button>` : ''}
-                            <button onclick="window.openEditLoanModal('${l.id}')" title="Editar" class="p-1.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-xs"><i class="fa-solid fa-pen"></i></button>
-                            <button onclick="window.openRenewModal('${l.id}')" title="Renovar" class="p-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs"><i class="fa-solid fa-rotate"></i></button>
-                            <button onclick="window.openDetailsModal('${l.id}')" title="Ver Detalle" class="p-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs"><i class="fa-solid fa-eye"></i></button>
-                            <button onclick="window.sendWhatsApp('${l.id}')" title="WhatsApp" class="p-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs"><i class="fa-brands fa-whatsapp"></i></button>
-                            ${isAdmin ? `<button onclick="window.confirmDeleteLoan('${l.id}')" title="Eliminar" class="p-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs"><i class="fa-solid fa-trash-can"></i></button>` : ''}
-                        </div>
-                    </td>
-                </tr>`;
-            }).join('');
-        };
-
-        // --- FORMULARIO DE NUEVO PRÉSTAMO / RENOVACIÓN ---
-        function populateLoanWorkerSelect(selectedId = null) {
-            const select = document.getElementById('loanWorkerId');
-            if (!select) return;
-            if (currentSession.role === 'WORKER') {
-                select.innerHTML = `<option value="${currentSession.workerId}">${escapeHtml(currentSession.name)}</option>`;
-                select.disabled = true;
-            } else {
-                select.disabled = false;
-                select.innerHTML = `<option value="ADMIN_DIRECT">Admin Directo</option>` +
-                    workers.map(w => `<option value="${w.id}">${escapeHtml(w.name)} (${escapeHtml(w.zone)})</option>`).join('');
-                if (selectedId && [...select.options].some(o => o.value === selectedId)) {
-                    select.value = selectedId;
-                }
-            }
-        }
-
-        window.openNewLoanModal = function() {
-            document.getElementById('loanForm').reset();
-            document.getElementById('renewFromLoanId').value = '';
-            document.getElementById('editLoanId').value = '';
-            document.getElementById('renewBanner').classList.add('hidden');
-            document.getElementById('loanModalTitle').textContent = 'Registrar Nuevo Préstamo';
-            document.getElementById('saveLoanBtn').innerHTML = '<i class="fa-solid fa-check"></i><span>Guardar Préstamo</span>';
-            document.getElementById('startDate').value = new Date().toISOString().split('T')[0];
-            document.getElementById('loanAmount').value = '1000';
-            document.getElementById('interestRate').value = '10';
-            document.getElementById('interestRateSlider').value = '10';
-            document.getElementById('termValue').value = '3';
-            document.getElementById('termUnit').value = 'months';
-            document.getElementById('paymentFrequency').value = 'monthly';
-            populateLoanWorkerSelect();
-            window.calculatePreview();
-            window.openModal('loanModal');
-        };
-
-        window.openEditLoanModal = function(loanId) {
-            const l = loans.find(x => x.id === loanId);
-            if (!l) return;
-            document.getElementById('loanForm').reset();
-            document.getElementById('renewFromLoanId').value = '';
-            document.getElementById('editLoanId').value = l.id;
-            document.getElementById('renewBanner').classList.add('hidden');
-            document.getElementById('loanModalTitle').textContent = `Editar Préstamo: ${l.clientName}`;
-            document.getElementById('saveLoanBtn').innerHTML = '<i class="fa-solid fa-check"></i><span>Actualizar Préstamo</span>';
-            document.getElementById('clientName').value = l.clientName;
-            document.getElementById('clientDocument').value = l.clientDocument || '';
-            document.getElementById('clientPhone').value = l.clientPhone;
-            document.getElementById('clientAddress').value = l.clientAddress || '';
-            document.getElementById('loanAmount').value = l.principal;
-            const clampedRate = Math.min(20, Math.max(1, l.interestRate || 10));
-            document.getElementById('interestRate').value = clampedRate;
-            document.getElementById('interestRateSlider').value = clampedRate;
-            document.getElementById('termValue').value = l.termValue;
-            document.getElementById('termUnit').value = l.termUnit;
-            document.getElementById('paymentFrequency').value = l.paymentFrequency;
-            document.getElementById('startDate').value = l.startDate;
-            populateLoanWorkerSelect(l.workerId);
-            window.calculatePreview();
-            window.openModal('loanModal');
-        };
-
-        window.openRenewModal = function(loanId) {
-            const l = loans.find(x => x.id === loanId);
-            if (!l) return;
-            const st = getLoanStatus(l);
-            document.getElementById('loanForm').reset();
-            document.getElementById('renewFromLoanId').value = l.id;
-            document.getElementById('editLoanId').value = '';
-            document.getElementById('renewBanner').classList.remove('hidden');
-            document.getElementById('loanModalTitle').textContent = `Renovar Préstamo: ${l.clientName}`;
-            document.getElementById('saveLoanBtn').innerHTML = '<i class="fa-solid fa-check"></i><span>Guardar Préstamo</span>';
-            document.getElementById('clientName').value = l.clientName;
-            document.getElementById('clientDocument').value = l.clientDocument || '';
-            document.getElementById('clientPhone').value = l.clientPhone;
-            document.getElementById('clientAddress').value = l.clientAddress || '';
-            document.getElementById('loanAmount').value = (st.remaining > 0 ? st.remaining : l.principal).toFixed(2);
-            const clampedRate = Math.min(20, Math.max(1, l.interestRate || 10));
-            document.getElementById('interestRate').value = clampedRate;
-            document.getElementById('interestRateSlider').value = clampedRate;
-            document.getElementById('termValue').value = l.termValue;
-            document.getElementById('termUnit').value = l.termUnit;
-            document.getElementById('paymentFrequency').value = l.paymentFrequency;
-            document.getElementById('startDate').value = new Date().toISOString().split('T')[0];
-            populateLoanWorkerSelect(l.workerId);
-            window.calculatePreview();
-            window.openModal('loanModal');
-        };
-
-        window.setQuickInterest = function(rate) {
-            document.getElementById('interestRate').value = rate;
-            document.getElementById('interestRateSlider').value = rate;
-            window.calculatePreview();
-        };
-
-        window.calculatePreview = function() {
-            const calc = computeLoanMath({
-                amount: document.getElementById('loanAmount').value,
-                interestRate: document.getElementById('interestRate').value,
-                termValue: document.getElementById('termValue').value,
-                termUnit: document.getElementById('termUnit').value,
-                paymentFrequency: document.getElementById('paymentFrequency').value,
-                startDate: document.getElementById('startDate').value
-            });
-            document.getElementById('previewDueDate').textContent = `Vence: ${formatDate(calc.dueDate)}`;
-            document.getElementById('previewInterest').textContent = formatMoney(calc.totalInterest);
-            document.getElementById('previewTotal').textContent = formatMoney(calc.totalPayable);
-            document.getElementById('previewInstallmentsCount').textContent = `${calc.installmentsCount} cuota${calc.installmentsCount === 1 ? '' : 's'}`;
-            document.getElementById('previewInstallmentAmount').textContent = formatMoney(calc.installmentAmount);
-        };
-
-        window.saveLoan = async function(event) {
-            event.preventDefault();
-            const renewFromId = document.getElementById('renewFromLoanId').value;
-            const editLoanId = document.getElementById('editLoanId').value;
-            const workerId = currentSession.role === 'WORKER'
-                ? currentSession.workerId
-                : document.getElementById('loanWorkerId').value;
-
-            const calc = computeLoanMath({
-                amount: document.getElementById('loanAmount').value,
-                interestRate: document.getElementById('interestRate').value,
-                termValue: document.getElementById('termValue').value,
-                termUnit: document.getElementById('termUnit').value,
-                paymentFrequency: document.getElementById('paymentFrequency').value,
-                startDate: document.getElementById('startDate').value
-            });
-
-            if (editLoanId) {
-                const existing = loans.find(x => x.id === editLoanId);
-                if (existing) {
-                    const updatedLoan = {
-                        ...existing,
-                        workerId,
-                        clientName: document.getElementById('clientName').value.trim(),
-                        clientDocument: document.getElementById('clientDocument').value.trim(),
-                        clientPhone: document.getElementById('clientPhone').value.trim(),
-                        clientAddress: document.getElementById('clientAddress').value.trim(),
-                        ...calc
-                    };
-                    await saveLoanRecord(updatedLoan);
-                    window.refreshUI();
-                    window.closeModal('loanModal');
-                    showToast('Préstamo actualizado correctamente', 'success');
-                    return;
-                }
-            }
-
-            if (renewFromId) {
-                const oldLoan = loans.find(x => x.id === renewFromId);
-                if (oldLoan) {
-                    oldLoan.renewed = true;
-                    await saveLoanRecord(oldLoan);
-                }
-            }
-
-            const newLoan = {
-                id: 'ln_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
-                workerId,
-                clientName: document.getElementById('clientName').value.trim(),
-                clientDocument: document.getElementById('clientDocument').value.trim(),
-                clientPhone: document.getElementById('clientPhone').value.trim(),
-                clientAddress: document.getElementById('clientAddress').value.trim(),
-                ...calc,
-                payments: [],
-                renewed: false,
-                settled: false,
-                createdAt: new Date().toISOString()
-            };
-
-            await saveLoanRecord(newLoan);
-            window.refreshUI();
-            window.closeModal('loanModal');
-            showToast(renewFromId ? 'Préstamo renovado correctamente' : 'Préstamo registrado correctamente', 'success');
-        };
-
-        // --- ABONOS (CAPITAL / SOLO INTERÉS / LIQUIDACIÓN ANTICIPADA) ---
-        let activePaymentLoanId = null;
-
-        window.openPaymentModal = function(loanId) {
-            const l = loans.find(x => x.id === loanId);
-            if (!l) return;
-            activePaymentLoanId = loanId;
-            const st = getLoanStatus(l);
-            const sug = Math.min(l.installmentAmount, st.remaining);
-
-            document.getElementById('paymentLoanId').value = l.id;
-            document.getElementById('payClientName').textContent = l.clientName;
-            document.getElementById('payClientDoc').textContent = l.clientDocument || '-';
-            document.getElementById('payPendingPrincipal').textContent = formatMoney(st.pendingPrincipal);
-            document.getElementById('payMonthlyInterest').textContent = formatMoney(st.monthlyInterest);
-            document.getElementById('paySuggestedInstallment').textContent = formatMoney(l.installmentAmount);
-            document.getElementById('payRemainingBalance').textContent = formatMoney(st.remaining);
-            document.getElementById('settleInterestAmountLabel').textContent = formatMoney(st.monthlyInterest);
-            document.getElementById('settleIncludeInterest').checked = false;
-
-            document.getElementById('paymentDate').value = new Date().toISOString().split('T')[0];
-            document.getElementById('paymentNote').value = '';
-
-            document.getElementById('btnFillInstallment').onclick = () => {
-                document.getElementById('paymentAmount').value = sug.toFixed(2);
-            };
-            document.getElementById('btnFillFull').onclick = () => {
-                document.getElementById('paymentAmount').value = st.remaining.toFixed(2);
-            };
-
-            window.selectPaymentType('CAPITAL');
-            window.openModal('paymentModal');
-        };
-
-        window.selectPaymentType = function(type) {
-            document.getElementById('paymentType').value = type;
-            const btnCap = document.getElementById('payTypeBtnCapital');
-            const btnInt = document.getElementById('payTypeBtnInterest');
-            const btnSet = document.getElementById('payTypeBtnSettle');
-            const infoBox = document.getElementById('payTypeInfoBox');
-            const settleBox = document.getElementById('settleOptionsBox');
-            const quickBtns = document.getElementById('payQuickFillBtns');
-            const submitBtn = document.getElementById('submitPaymentBtn');
-
-            const inactiveClass = 'py-2.5 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold text-[11px] flex flex-col items-center gap-1 transition';
-            btnCap.className = inactiveClass;
-            btnInt.className = inactiveClass;
-            btnSet.className = inactiveClass;
-
-            if (type === 'CAPITAL') {
-                btnCap.className = 'py-2.5 px-2 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-800 font-bold text-[11px] flex flex-col items-center gap-1 transition';
-                infoBox.className = 'p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-[11px] text-emerald-800';
-                infoBox.innerHTML = '<i class="fa-solid fa-circle-info mr-1"></i> Reduce el saldo pendiente / capital del préstamo normalmente.';
-                settleBox.classList.add('hidden');
-                quickBtns.classList.remove('hidden');
-                submitBtn.className = 'px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition';
-                submitBtn.textContent = 'Confirmar Abono';
-            } else if (type === 'INTEREST') {
-                btnInt.className = 'py-2.5 px-2 rounded-xl border-2 border-purple-600 bg-purple-50 text-purple-800 font-bold text-[11px] flex flex-col items-center gap-1 transition';
-                infoBox.className = 'p-3 rounded-xl bg-purple-50/70 border border-purple-200 text-[11px] text-purple-800';
-                infoBox.innerHTML = '<i class="fa-solid fa-percent mr-1"></i> Registra un pago de <strong>Solo Interés</strong>. <strong>No reduce</strong> el capital pendiente; se suma al Total Recaudado y a la ganancia.';
-                settleBox.classList.add('hidden');
-                quickBtns.classList.add('hidden');
-                submitBtn.className = 'px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold transition';
-                submitBtn.textContent = 'Registrar Solo Interés';
-            } else if (type === 'SETTLE') {
-                btnSet.className = 'py-2.5 px-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 font-bold text-[11px] flex flex-col items-center gap-1 transition';
-                infoBox.className = 'p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 text-[11px] text-indigo-800';
-                infoBox.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> <strong>Liquidación Total:</strong> Cierra el préstamo hoy cobrando solo el capital pendiente sin intereses futuros.';
-                settleBox.classList.remove('hidden');
-                quickBtns.classList.add('hidden');
-                submitBtn.className = 'px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition';
-                submitBtn.textContent = 'Liquidar Deuda Hoy';
-            }
-
-            window.updatePaymentTypeAmount();
-        };
-
-        window.updatePaymentTypeAmount = function() {
-            const l = loans.find(x => x.id === activePaymentLoanId);
-            if (!l) return;
-            const st = getLoanStatus(l);
-            const type = document.getElementById('paymentType').value;
-            const inp = document.getElementById('paymentAmount');
-
-            if (type === 'CAPITAL') {
-                const sug = Math.min(l.installmentAmount, st.remaining);
-                inp.value = sug.toFixed(2);
-                inp.max = st.remaining.toFixed(2);
-            } else if (type === 'INTEREST') {
-                inp.value = st.monthlyInterest.toFixed(2);
-                inp.removeAttribute('max');
-            } else if (type === 'SETTLE') {
-                const includeInt = document.getElementById('settleIncludeInterest').checked;
-                const settleTotal = st.pendingPrincipal + (includeInt ? st.monthlyInterest : 0);
-                inp.value = settleTotal.toFixed(2);
-                inp.removeAttribute('max');
-            }
-        };
-
-        window.submitPayment = async function(event) {
-            event.preventDefault();
-            const l = loans.find(x => x.id === document.getElementById('paymentLoanId').value);
-            if (!l) return;
-            const type = document.getElementById('paymentType').value;
-            const amt = parseFloat(document.getElementById('paymentAmount').value);
-            const st = getLoanStatus(l);
-
-            if (isNaN(amt) || amt <= 0) {
-                showToast('Monto inválido', 'error');
-                return;
-            }
-            if (type === 'CAPITAL' && amt > st.remaining + 0.01) {
-                showToast('El abono supera el saldo pendiente', 'error');
-                return;
-            }
-
-            const defaultNotes = {
-                CAPITAL: 'Abono a capital / cuota',
-                INTEREST: 'Pago de solo interés mensual',
-                SETTLE: 'Liquidación total anticipada'
-            };
-
-            l.payments.push({
-                id: 'pay_' + Date.now(),
-                type,
-                amount: +amt.toFixed(2),
-                date: document.getElementById('paymentDate').value,
-                note: document.getElementById('paymentNote').value.trim() || defaultNotes[type],
-                recordedBy: currentSession.name
-            });
-
-            if (type === 'SETTLE') {
-                l.settled = true;
-            }
-
-            await saveLoanRecord(l);
-            window.refreshUI();
-            window.closeModal('paymentModal');
-
-            // Mostrar modal de recibo de pago para enviar por WhatsApp
-            const updatedStatus = getLoanStatus(l);
-            const receiptBox = document.getElementById('receiptDetailsBox');
-            const typeLabels = {
-                CAPITAL: 'Cuota / Capital',
-                INTEREST: 'Solo Interés',
-                SETTLE: 'Liquidación Total'
-            };
-            const payDate = document.getElementById('paymentDate').value;
-
-            receiptBox.innerHTML = `
-                <div class="flex justify-between"><span class="text-slate-500">Cliente:</span><span class="font-bold text-slate-800">${escapeHtml(l.clientName)}</span></div>
-                <div class="flex justify-between"><span class="text-slate-500">Concepto:</span><span class="font-semibold text-slate-700">${typeLabels[type]}</span></div>
-                <div class="flex justify-between"><span class="text-slate-500">Fecha:</span><span class="font-semibold text-slate-700">${formatDate(payDate)}</span></div>
-                <div class="flex justify-between"><span class="text-slate-500">Monto Pagado:</span><span class="font-extrabold text-emerald-600">${formatMoney(amt)}</span></div>
-                <div class="flex justify-between pt-1.5 border-t border-slate-200"><span class="text-slate-600 font-semibold">Saldo Restante:</span><span class="font-extrabold text-slate-900">${formatMoney(updatedStatus.remaining)}</span></div>
-            `;
-
-            document.getElementById('sendReceiptWhatsappBtn').onclick = () => {
-                const phone = l.clientPhone.replace(/\D/g, '');
-                const msg = `*Comprobante de Pago - ${appName}*\n` +
-                    `👤 Cliente: *${l.clientName}*\n` +
-                    `📅 Fecha: ${formatDate(payDate)}\n` +
-                    `🏷️ Concepto: ${typeLabels[type]}\n` +
-                    `💵 Monto pagado: *${formatMoney(amt)}*\n` +
-                    `⏳ Saldo restante: *${formatMoney(updatedStatus.remaining)}*\n` +
-                    `Estado: *${updatedStatus.label}*\n` +
-                    `¡Gracias por su pago!`;
-                window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-            };
-
-            window.openModal('receiptModal');
-            showToast('Pago registrado correctamente', 'success');
-        };
-
-        // --- CIERRE / CUADRE DE CAJA (DIARIO, SEMANAL, MENSUAL) ---
-        let currentClosePeriod = 'DAY';
-        let lastDailyCloseReport = null;
-
-        window.setClosePeriod = function(period) {
-            currentClosePeriod = period;
-            document.querySelectorAll('.close-period-btn').forEach(btn => {
-                const isActive = btn.dataset.period === period;
-                btn.classList.toggle('bg-white', isActive);
-                btn.classList.toggle('text-emerald-700', isActive);
-                btn.classList.toggle('shadow-sm', isActive);
-                btn.classList.toggle('text-slate-600', !isActive);
-            });
-            window.renderDailyClose();
-        };
-
-        window.openDailyCloseModal = function() {
-            const inp = document.getElementById('dailyCloseDate');
-            if (!inp.value) inp.value = new Date().toISOString().split('T')[0];
-            window.setClosePeriod(currentClosePeriod);
-            window.openModal('dailyCloseModal');
-        };
-
-        window.renderDailyClose = function() {
-            const targetDate = document.getElementById('dailyCloseDate').value || new Date().toISOString().split('T')[0];
-            const baseDate = new Date(targetDate + 'T00:00:00');
-            let startDateStr = targetDate;
-            let endDateStr = targetDate;
-            let label = `Recaudado el ${formatDate(targetDate)}`;
-
-            if (currentClosePeriod === 'WEEK') {
-                const day = baseDate.getDay();
-                const diffToMonday = day === 0 ? -6 : 1 - day;
-                const monday = new Date(baseDate);
-                monday.setDate(baseDate.getDate() + diffToMonday);
-                const sunday = new Date(monday);
-                sunday.setDate(monday.getDate() + 6);
-                startDateStr = monday.toISOString().split('T')[0];
-                endDateStr = sunday.toISOString().split('T')[0];
-                label = `Semana: ${formatDate(startDateStr)} al ${formatDate(endDateStr)}`;
-            } else if (currentClosePeriod === 'MONTH') {
-                const firstDay = new Date(baseDate.getFullYear(), baseDate.getMonth(), 1);
-                const lastDay = new Date(baseDate.getFullYear(), baseDate.getMonth() + 1, 0);
-                startDateStr = firstDay.toISOString().split('T')[0];
-                endDateStr = lastDay.toISOString().split('T')[0];
-                const monthName = firstDay.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
-                label = `Mes: ${monthName.charAt(0).toUpperCase() + monthName.slice(1)}`;
-            }
-
-            const periodLabelEl = document.getElementById('dailyClosePeriodLabel');
-            if (periodLabelEl) periodLabelEl.textContent = label;
-
-            const visible = getVisibleLoans();
-            let total = 0, capital = 0, interest = 0, settle = 0, count = 0;
-            const byWorker = {};
-            const paymentRows = [];
-
-            visible.forEach(l => {
-                (l.payments || []).forEach(p => {
-                    if (p.date >= startDateStr && p.date <= endDateStr) {
-                        const pType = p.type || 'CAPITAL';
-                        total += p.amount;
-                        count++;
-                        if (pType === 'INTEREST') interest += p.amount;
-                        else if (pType === 'SETTLE') settle += p.amount;
-                        else capital += p.amount;
-
-                        const wName = p.recordedBy || getWorkerNameById(l.workerId);
-                        if (!byWorker[wName]) byWorker[wName] = { total: 0, count: 0 };
-                        byWorker[wName].total += p.amount;
-                        byWorker[wName].count++;
-
-                        paymentRows.push({
-                            date: p.date,
-                            client: l.clientName,
-                            worker: wName,
-                            type: pType,
-                            amount: p.amount,
-                            note: p.note || ''
-                        });
-                    }
-                });
-            });
-
-            lastDailyCloseReport = { label, startDateStr, endDateStr, total, capital, interest, settle, count, byWorker, paymentRows };
-
-            document.getElementById('dailyCloseTotal').textContent = formatMoney(total);
-            document.getElementById('dailyCloseCount').textContent = `${count} pago${count === 1 ? '' : 's'}`;
-            document.getElementById('dailyCloseCapital').textContent = formatMoney(capital);
-            document.getElementById('dailyCloseInterest').textContent = formatMoney(interest);
-            document.getElementById('dailyCloseSettle').textContent = formatMoney(settle);
-
-            const listEl = document.getElementById('dailyCloseByWorker');
-            const entries = Object.entries(byWorker);
-            if (entries.length === 0) {
-                listEl.innerHTML = `<div class="p-4 text-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl">No hay pagos registrados en este periodo.</div>`;
-            } else {
-                listEl.innerHTML = entries.map(([name, info]) => `
-                    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-xs">
-                        <div>
-                            <span class="font-bold text-slate-800">${escapeHtml(name)}</span>
-                            <span class="text-slate-500 ml-1">(${info.count} cobro${info.count === 1 ? '' : 's'})</span>
-                        </div>
-                        <span class="font-extrabold text-emerald-700">${formatMoney(info.total)}</span>
-                    </div>
-                `).join('');
-            }
-        };
-
-        window.exportDailyClosePDF = function() {
-            if (!lastDailyCloseReport) window.renderDailyClose();
-            const r = lastDailyCloseReport;
-            if (!r) return;
-
-            if (!window.jspdf || !window.jspdf.jsPDF) {
-                showToast('No se pudo cargar la librería PDF', 'error');
-                return;
-            }
-
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF();
-            const typeLabels = { CAPITAL: 'Cuota / Capital', INTEREST: 'Solo Interés', SETTLE: 'Liquidación' };
-
-            // Encabezado
-            doc.setFillColor(79, 70, 229);
-            doc.rect(0, 0, 210, 28, 'F');
-            doc.setTextColor(255, 255, 255);
-            doc.setFontSize(18);
-            doc.setFont('helvetica', 'bold');
-            doc.text(`${appName} - Cuadre de Caja`, 14, 13);
-            doc.setFontSize(10);
-            doc.setFont('helvetica', 'normal');
-            doc.text(`${r.label}  |  Generado: ${new Date().toLocaleString('es-ES')}`, 14, 21);
-
-            // Resumen numérico
-            doc.setTextColor(30, 41, 59);
-            doc.setFontSize(11);
-            doc.setFont('helvetica', 'bold');
-            doc.text('Resumen General', 14, 38);
-
-            doc.autoTable({
-                startY: 42,
-                head: [['Total Recaudado', 'Operaciones', 'Cuota / Capital', 'Solo Interés', 'Liquidaciones']],
-                body: [[
-                    formatMoney(r.total),
-                    `${r.count} pago(s)`,
-                    formatMoney(r.capital),
-                    formatMoney(r.interest),
-                    formatMoney(r.settle)
-                ]],
-                theme: 'grid',
-                headStyles: { fillColor: [16, 185, 129], textColor: 255, fontSize: 9 },
-                bodyStyles: { fontSize: 10, fontStyle: 'bold', halign: 'center' }
-            });
-
-            // Desglose por cobrador
-            const workerEntries = Object.entries(r.byWorker);
-            if (workerEntries.length > 0) {
-                doc.setFontSize(11);
-                doc.setFont('helvetica', 'bold');
-                doc.text('Desglose por Cobrador', 14, doc.lastAutoTable.finalY + 10);
-
-                doc.autoTable({
-                    startY: doc.lastAutoTable.finalY + 14,
-                    head: [['Cobrador', 'Cobros Realizados', 'Total Recaudado']],
-                    body: workerEntries.map(([name, info]) => [name, info.count, formatMoney(info.total)]),
-                    theme: 'striped',
-                    headStyles: { fillColor: [79, 70, 229], textColor: 255, fontSize: 9 },
-                    bodyStyles: { fontSize: 9 }
-                });
-            }
-
-            // Detalle de pagos
-            if (r.paymentRows.length > 0) {
-                doc.setFontSize(11);
-                doc.setFont('helvetica', 'bold');
-                doc.text('Detalle de Pagos', 14, doc.lastAutoTable.finalY + 10);
-
-                doc.autoTable({
-                    startY: doc.lastAutoTable.finalY + 14,
-                    head: [['Fecha', 'Cliente', 'Cobrador', 'Concepto', 'Monto']],
-                    body: r.paymentRows.map(p => [
-                        formatDate(p.date),
-                        p.client,
-                        p.worker,
-                        typeLabels[p.type] || 'Cuota / Capital',
-                        formatMoney(p.amount)
-                    ]),
-                    theme: 'striped',
-                    headStyles: { fillColor: [51, 65, 85], textColor: 255, fontSize: 8 },
-                    bodyStyles: { fontSize: 8 }
-                });
-            }
-
-            const fileName = `Cuadre_${appName.replace(/\s+/g, '_')}_${r.startDateStr}.pdf`;
-            doc.save(fileName);
-            showToast('PDF descargado correctamente', 'success');
-        };
-
-        window.copyDailyCloseSummary = function() {
-            if (!lastDailyCloseReport) window.renderDailyClose();
-            const r = lastDailyCloseReport;
-            if (!r) return;
-
-            let text = `*Cuadre de Caja - ${appName}*\n` +
-                `📅 ${r.label}\n` +
-                `💰 Total Recaudado: *${formatMoney(r.total)}* (${r.count} pagos)\n` +
-                `• Cuota / Capital: ${formatMoney(r.capital)}\n` +
-                `• Solo Interés: ${formatMoney(r.interest)}\n` +
-                `• Liquidaciones: ${formatMoney(r.settle)}\n`;
-
-            const entries = Object.entries(r.byWorker);
-            if (entries.length > 0) {
-                text += `\n*Por Cobrador:*\n` + entries.map(([n, info]) => `• ${n}: ${formatMoney(info.total)} (${info.count})`).join('\n');
-            }
-
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            showToast('Resumen copiado para pegar en WhatsApp', 'success');
-        };
-
-        // --- CALENDARIO DE CUOTAS ---
-        function generateInstallmentSchedule(loan) {
-            const schedule = [];
-            const start = new Date((loan.startDate || new Date().toISOString().split('T')[0]) + 'T00:00:00');
-            const count = loan.installmentsCount || 1;
-            const todayStr = new Date().toISOString().split('T')[0];
-
-            for (let i = 1; i <= count; i++) {
-                const d = new Date(start);
-                if (loan.paymentFrequency === 'daily') d.setDate(start.getDate() + i);
-                else if (loan.paymentFrequency === 'weekly') d.setDate(start.getDate() + (i * 7));
-                else if (loan.paymentFrequency === 'biweekly') d.setDate(start.getDate() + (i * 15));
-                else d.setMonth(start.getMonth() + i);
-
-                const dateStr = d.toISOString().split('T')[0];
-                schedule.push({
-                    num: i,
-                    date: dateStr,
-                    amount: loan.installmentAmount,
-                    isPast: dateStr < todayStr
-                });
-            }
-            return schedule;
-        }
-
-        // --- DETALLE ---
-        window.openDetailsModal = function(loanId) {
-            const l = loans.find(x => x.id === loanId);
-            if (!l) return;
-            const st = getLoanStatus(l);
-            document.getElementById('detailClientName').textContent = l.clientName;
-            document.getElementById('detailClientPhone').textContent = `Tel: ${l.clientPhone} • ${getWorkerNameById(l.workerId)}`;
-            document.getElementById('detailClientIdentityBox').innerHTML = `
-                <div><strong>DNI / Cédula:</strong> ${escapeHtml(l.clientDocument || '-')}</div>
-                <div><strong>Dirección:</strong> ${escapeHtml(l.clientAddress || '-')}</div>`;
-            document.getElementById('detailSummaryGrid').innerHTML = `
-                <div><span class="text-slate-400 block">Capital</span><span class="font-bold">${formatMoney(l.principal)}</span></div>
-                <div><span class="text-slate-400 block">Interés Proj.</span><span class="font-bold text-purple-600">${formatMoney(l.totalInterest)}</span></div>
-                <div><span class="text-slate-400 block">Total</span><span class="font-bold">${formatMoney(l.totalPayable)}</span></div>
-                <div><span class="text-slate-400 block">Cuota</span><span class="font-bold text-brand-600">${formatMoney(l.installmentAmount)}</span></div>
-                <div><span class="text-slate-400 block">Recaudado</span><span class="font-bold text-emerald-600">${formatMoney(st.totalPaid)}</span></div>
-                <div><span class="text-slate-400 block">Resta</span><span class="font-bold text-rose-600">${formatMoney(st.remaining)}</span></div>`;
-
-            // Renderizar Calendario de Cuotas
-            const schedule = generateInstallmentSchedule(l);
-            document.getElementById('detailScheduleCount').textContent = `${schedule.length} cuota${schedule.length === 1 ? '' : 's'}`;
-            const paidInstallments = Math.floor(st.capitalPaid / Math.max(0.01, l.installmentAmount));
-            document.getElementById('installmentScheduleList').innerHTML = schedule.map(item => {
-                const isCovered = st.code === 'PAID' || item.num <= paidInstallments;
-                const badge = isCovered
-                    ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700">Pagada</span>'
-                    : (item.isPast ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700">Atrasada</span>' : '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-600">Pendiente</span>');
-                return `
-                    <div class="px-3 py-2 flex items-center justify-between text-xs">
-                        <span class="font-semibold text-slate-700">Cuota ${item.num} &bull; ${formatDate(item.date)}</span>
-                        <div class="flex items-center gap-2">
-                            <span class="font-bold text-slate-800">${formatMoney(item.amount)}</span>
-                            ${badge}
-                        </div>
-                    </div>`;
-            }).join('');
-
-            document.getElementById('detailPaymentCount').textContent = `${l.payments.length} pagos`;
-
-            const typeBadges = {
-                CAPITAL: '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-200">Cuota / Capital</span>',
-                INTEREST: '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700 border border-purple-200">Solo Interés</span>',
-                SETTLE: '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700 border border-indigo-200">Liquidación Total</span>'
-            };
-
-            document.getElementById('paymentHistoryList').innerHTML = l.payments.length === 0
-                ? `<div class="p-5 text-center text-xs text-slate-400">Sin abonos registrados.</div>`
-                : l.payments.slice().reverse().map(p => {
-                    const pType = p.type || 'CAPITAL';
-                    return `
-                    <div class="p-3 flex justify-between items-center text-xs gap-2">
-                        <div>
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                <strong class="text-slate-800">${formatMoney(p.amount)}</strong>
-                                ${typeBadges[pType] || typeBadges.CAPITAL}
-                            </div>
-                            <div class="text-slate-500 mt-0.5">${formatDate(p.date)} • ${escapeHtml(p.note)}</div>
-                        </div>
-                        <button type="button" onclick="window.confirmDeletePayment('${l.id}', '${p.id}')" title="Eliminar pago"
-                            class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 transition shrink-0">
-                            <i class="fa-solid fa-trash-can"></i>
-                        </button>
-                    </div>`;
-                }).join('');
-            document.getElementById('detailWhatsappBtn').onclick = () => window.sendWhatsApp(l.id);
-            const mapBtn = document.getElementById('detailMapBtn');
-            if (l.clientAddress) { mapBtn.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.clientAddress)}`; mapBtn.classList.remove('hidden'); }
-            else mapBtn.classList.add('hidden');
-            window.openModal('detailsModal');
-        };
-
-        window.confirmDeletePayment = function(loanId, paymentId) {
-            const l = loans.find(x => x.id === loanId);
-            if (!l) return;
-            const p = (l.payments || []).find(x => x.id === paymentId);
-            if (!p) return;
-
-            document.getElementById('confirmTitle').textContent = `¿Eliminar pago de ${formatMoney(p.amount)}?`;
-            document.getElementById('confirmMessage').textContent = 'Se recalculará automáticamente el saldo del préstamo.';
-            document.getElementById('confirmActionBtn').onclick = async () => {
-                l.payments = l.payments.filter(x => x.id !== paymentId);
-                if (p.type === 'SETTLE') l.settled = false;
-                await saveLoanRecord(l);
-                window.refreshUI();
-                window.openDetailsModal(l.id);
-                window.closeModal('confirmModal');
-                showToast('Pago eliminado correctamente', 'info');
-            };
-            window.openModal('confirmModal');
         };
 
         // --- ELIMINAR PRÉSTAMO Y WHATSAPP ---
