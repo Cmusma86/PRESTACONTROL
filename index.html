@@ -88,17 +88,37 @@
                 </p>
             </div>
 
+            <!-- Credenciales Firebase Auth (Correo + Contraseña) - Visible para Admin en Producción -->
+            <div id="firebaseAuthFields" class="hidden space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Correo Electrónico</label>
+                    <input type="email" id="loginEmailInput" placeholder="correo@tunegocio.com"
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:ring-2 focus:ring-brand-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Contraseña</label>
+                    <input type="password" id="loginPasswordInput" minlength="6" placeholder="Mínimo 6 caracteres"
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:ring-2 focus:ring-brand-500 outline-none">
+                </div>
+                <div class="flex items-center justify-between text-[11px]">
+                    <span class="text-slate-500" id="authModeHint">Acceso seguro en la nube</span>
+                    <button type="button" id="toggleAuthModeBtn" onclick="window.toggleAuthMode()" class="font-bold text-brand-700 hover:underline">
+                        ¿No tienes cuenta? Crear cuenta
+                    </button>
+                </div>
+            </div>
+
             <!-- PIN -->
             <form onsubmit="window.handleLogin(event)" class="space-y-4">
-                <div>
+                <div id="pinInputGroup">
                     <div class="flex justify-between items-center mb-1.5">
                         <label class="text-xs font-semibold text-slate-700">PIN de Seguridad</label>
                     </div>
-                    <input type="password" id="loginPinInput" inputmode="numeric" maxlength="6" required placeholder="••••"
+                    <input type="password" id="loginPinInput" inputmode="numeric" maxlength="6" placeholder="••••"
                         class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-2xl font-extrabold tracking-[0.5em] text-slate-900 focus:ring-2 focus:ring-brand-500 focus:bg-white outline-none transition">
                 </div>
 
-                <button type="submit"
+                <button type="submit" id="loginSubmitBtn"
                     class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-lg shadow-brand-600/25 transition flex items-center justify-center gap-2 active:scale-95">
                     <i class="fa-solid fa-right-to-bracket"></i>
                     <span>Ingresar al Sistema</span>
@@ -828,6 +848,50 @@
         </div>
     </div>
 
+    <!-- ===================================================================== -->
+    <!-- PANTALLA DE ACTIVACIÓN DE LICENCIA (SAAS / VITALICIA)                 -->
+    <!-- ===================================================================== -->
+    <div id="licenseScreen" class="fixed inset-0 z-50 hidden bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#0F172A] flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 my-auto">
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto shadow-sm text-2xl">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <h2 class="text-xl font-extrabold text-[#0F172A]">Activar Licencia</h2>
+                <p class="text-xs text-slate-500" id="licenseStatusMessage">
+                    Ingresa tu serial de licencia para desbloquear <strong class="app-brand-name">PrestaControl</strong>.
+                </p>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-[11px] font-medium text-slate-600">
+                    <i class="fa-solid fa-user text-slate-400"></i>
+                    <span id="licenseUserEmail">-</span>
+                </div>
+            </div>
+
+            <form onsubmit="window.redeemLicense(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Serial de Licencia</label>
+                    <input type="text" id="licenseKeyInput" required placeholder="Ej. CBPRO-XXXX-XXXX"
+                        class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-sm font-mono font-bold uppercase tracking-wider text-slate-900 focus:ring-2 focus:ring-brand-500 focus:bg-white outline-none transition">
+                </div>
+                <button type="submit" id="redeemLicenseBtn"
+                    class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-lg shadow-brand-600/25 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-unlock-keyhole"></i>
+                    <span>Activar y Entrar</span>
+                </button>
+            </form>
+
+            <div class="flex flex-col items-center gap-2 pt-2 border-t border-slate-100 text-xs">
+                <a href="https://wa.me/34626829038?text=Hola%20TecnoFix%20LAB%2C%20quiero%20adquirir%20o%20renovar%20mi%20licencia%20de%20PrestaControl" target="_blank" rel="noopener noreferrer"
+                    class="text-emerald-600 hover:text-emerald-700 font-semibold inline-flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp"></i> Solicitar / Renovar licencia por WhatsApp
+                </a>
+                <button type="button" onclick="window.logout()" class="text-slate-400 hover:text-rose-600 font-medium">
+                    Cerrar sesión
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast -->
     <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -836,15 +900,49 @@
     <!-- ===================================================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import {
+            getAuth,
+            onAuthStateChanged,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Claves de respaldo local
-        const STORAGE_KEY = 'prestacontrol_loans_v3';
+        // =====================================================================
+        // CONFIGURACIÓN DE FIREBASE (PRODUCCIÓN)
+        // =====================================================================
+        const PRODUCTION_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyDgVoSAWnL-9L6uKCVE5oF7SLCBxYJot1s",
+            authDomain: "sorteoslab-4ef57.firebaseapp.com",
+            projectId: "sorteoslab-4ef57",
+            storageBucket: "sorteoslab-4ef57.firebasestorage.app",
+            messagingSenderId: "892652222795",
+            appId: "1:892652222795:web:2938acd6a3b540661e90ce"
+        };
+
+        // Correos VIP con acceso vitalicio directo (sin necesidad de serial)
+        // Ejemplo: ["mama@gmail.com"]
+        const VIP_EMAILS = [];
         const WORKERS_KEY = 'prestacontrol_workers_v3';
         const ADMIN_PIN_KEY = 'prestacontrol_admin_pin_v3';
         const CURRENCY_KEY = 'prestacontrol_currency_v3';
         const APP_NAME_KEY = 'prestacontrol_app_name_v3';
+
+        const currencyConfigs = {
+            EUR: { locale: 'es-ES', code: 'EUR', symbol: '€' },
+            USD: { locale: 'en-US', code: 'USD', symbol: '$' },
+            MXN: { locale: 'es-MX', code: 'MXN', symbol: '$' },
+            COP: { locale: 'es-CO', code: 'COP', symbol: '$' },
+            PEN: { locale: 'es-PE', code: 'PEN', symbol: 'S/' }
+        };
+
+        const freqLabels = {
+            daily: 'Diario',
+            weekly: 'Semanal',
+            biweekly: 'Quincenal',
+            monthly: 'Mensual'
+        };
 
         // Estado global
         let loans = [];
@@ -857,51 +955,15 @@
         let selectedLoginRole = 'ADMIN';
         let closePeriod = 'DAY';
 
-        // Estado Firebase
+        // Estado Firebase (Producción)
         let db = null;
-        let appId = typeof __app_id !== 'undefined' ? __app_id : 'prestacontrol-app';
+        let auth = null;
+        let currentUid = null;
+        let authMode = 'LOGIN'; // 'LOGIN' | 'REGISTER'
         let useCloud = false;
-
-        const currencyConfigs = {
-            EUR: { symbol: '€', locale: 'es-ES', code: 'EUR' },
-            USD: { symbol: '$', locale: 'en-US', code: 'USD' },
-            MXN: { symbol: '$', locale: 'es-MX', code: 'MXN' },
-            COP: { symbol: '$', locale: 'es-CO', code: 'COP' },
-            PEN: { symbol: 'S/', locale: 'es-PE', code: 'PEN' }
-        };
-
-        const freqLabels = { daily: 'Diario', weekly: 'Semanal', biweekly: 'Quincenal', monthly: 'Mensual' };
-
-        // Inicialización principal
-        async function initApp() {
-            loadLocalData();
-
-            try {
-                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                    const firebaseConfig = JSON.parse(__firebase_config);
-                    const app = initializeApp(firebaseConfig);
-                    const auth = getAuth(app);
-                    db = getFirestore(app);
-
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
-                    }
-
-                    useCloud = true;
-                    updateCloudBadge(true, 'Sincronización en la nube activa');
-                    subscribeToCloudCollections();
-                } else {
-                    updateCloudBadge(false, 'Modo Local (Listo para conectar Firebase)');
-                }
-            } catch (err) {
-                console.warn('Iniciando en modo local:', err);
-                updateCloudBadge(false, 'Modo Local Activo');
-            }
-
-            populateLoginWorkers();
-        }
+        let unsubLoans = null;
+        let unsubWorkers = null;
+        let unsubConfig = null;
 
         function updateCloudBadge(isOnline, text) {
             const el = document.getElementById('cloudStatusLogin');
@@ -919,50 +981,6 @@
             });
         }
 
-        function subscribeToCloudCollections() {
-            if (!useCloud || !db) return;
-
-            const loansCol = collection(db, 'artifacts', appId, 'public', 'data', 'loans');
-            const workersCol = collection(db, 'artifacts', appId, 'public', 'data', 'workers');
-            const configDoc = doc(db, 'artifacts', appId, 'public', 'data', 'config', 'settings');
-
-            onSnapshot(loansCol, (snap) => {
-                loans = snap.docs.map(d => d.data());
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(loans));
-                if (currentSession) window.refreshUI();
-            }, (err) => console.error('Error loans snapshot:', err));
-
-            onSnapshot(workersCol, (snap) => {
-                workers = snap.docs.map(d => d.data());
-                localStorage.setItem(WORKERS_KEY, JSON.stringify(workers));
-                populateLoginWorkers();
-                if (currentSession && currentSession.role === 'ADMIN') {
-                    populateWorkerFilterDropdown();
-                    if (!document.getElementById('workersModal').classList.contains('hidden')) renderWorkersList();
-                }
-            }, (err) => console.error('Error workers snapshot:', err));
-
-            onSnapshot(configDoc, (snap) => {
-                if (snap.exists()) {
-                    const data = snap.data();
-                    if (data.adminPin) {
-                        adminPin = data.adminPin;
-                        localStorage.setItem(ADMIN_PIN_KEY, adminPin);
-                    }
-                    if (data.appName) {
-                        appName = data.appName;
-                        localStorage.setItem(APP_NAME_KEY, appName);
-                        applyAppName();
-                    }
-                    if (data.currency && currencyConfigs[data.currency]) {
-                        currentCurrency = data.currency;
-                        localStorage.setItem(CURRENCY_KEY, currentCurrency);
-                        syncCurrencySelectors();
-                    }
-                }
-            }, (err) => console.error('Error config snapshot:', err));
-        }
-
         function loadLocalData() {
             adminPin = localStorage.getItem(ADMIN_PIN_KEY) || '1234';
             appName = localStorage.getItem(APP_NAME_KEY) || 'PrestaControl';
@@ -973,58 +991,6 @@
 
             try { workers = JSON.parse(localStorage.getItem(WORKERS_KEY)) || []; } catch { workers = []; }
             try { loans = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { loans = []; }
-        }
-
-        async function saveLoanRecord(loan) {
-            const idx = loans.findIndex(l => l.id === loan.id);
-            if (idx === -1) loans.unshift(loan);
-            else loans[idx] = loan;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(loans));
-
-            if (useCloud && db) {
-                try {
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'loans', loan.id), loan);
-                } catch (e) { console.error(e); }
-            }
-        }
-
-        async function removeLoanRecord(loanId) {
-            loans = loans.filter(l => l.id !== loanId);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(loans));
-            if (useCloud && db) {
-                try { await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'loans', loanId)); } catch (e) { console.error(e); }
-            }
-        }
-
-        async function saveWorkerRecord(worker) {
-            const idx = workers.findIndex(w => w.id === worker.id);
-            if (idx === -1) workers.push(worker);
-            else workers[idx] = worker;
-            localStorage.setItem(WORKERS_KEY, JSON.stringify(workers));
-            if (useCloud && db) {
-                try { await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'workers', worker.id), worker); } catch (e) { console.error(e); }
-            }
-        }
-
-        async function removeWorkerRecord(workerId) {
-            workers = workers.filter(w => w.id !== workerId);
-            localStorage.setItem(WORKERS_KEY, JSON.stringify(workers));
-            if (useCloud && db) {
-                try { await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'workers', workerId)); } catch (e) { console.error(e); }
-            }
-        }
-
-        async function saveConfigSettings() {
-            localStorage.setItem(ADMIN_PIN_KEY, adminPin);
-            localStorage.setItem(APP_NAME_KEY, appName);
-            localStorage.setItem(CURRENCY_KEY, currentCurrency);
-            if (useCloud && db) {
-                try {
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'config', 'settings'), {
-                        adminPin, appName, currency: currentCurrency
-                    }, { merge: true });
-                } catch (e) { console.error(e); }
-            }
         }
 
         function syncCurrencySelectors() {
@@ -1180,10 +1146,232 @@
             const installmentAmount = totalToPay / installmentsCount;
             const dueDate = addDays(startDateStr, totalDays);
 
-            return { totalInterest, totalToPay, installmentsCount, installmentAmount, dueDate, totalDays, stepDays };
+            return { totalDays, totalInterest, totalToPay, stepDays, installmentsCount, installmentAmount, dueDate };
         }
 
+        // Inicialización principal
+        async function initApp() {
+            loadLocalData();
+
+            try {
+                let firebaseConfig = null;
+                if (PRODUCTION_FIREBASE_CONFIG.apiKey && PRODUCTION_FIREBASE_CONFIG.projectId) {
+                    firebaseConfig = PRODUCTION_FIREBASE_CONFIG;
+                } else if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    firebaseConfig = JSON.parse(__firebase_config);
+                }
+
+                if (firebaseConfig) {
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+                    useCloud = true;
+
+                    updateCloudBadge(true, 'Firebase Auth listo (Rutas privadas users/{uid})');
+                    updateLoginFieldsVisibility();
+
+                    onAuthStateChanged(auth, (user) => {
+                        if (user) {
+                            currentUid = user.uid;
+                            subscribeToCloudCollections(user.uid);
+                            updateCloudBadge(true, `Nube activa: ${user.email || 'Sesión segura'}`);
+                        } else {
+                            currentUid = null;
+                            clearCloudSubscriptions();
+                        }
+                    });
+                } else {
+                    updateCloudBadge(false, 'Modo Local (Pega tu firebaseConfig para producción)');
+                    updateLoginFieldsVisibility();
+                }
+            } catch (err) {
+                console.warn('Iniciando en modo local:', err);
+                useCloud = false;
+                updateCloudBadge(false, 'Modo Local Activo');
+                updateLoginFieldsVisibility();
+            }
+
+            populateLoginWorkers();
+        }
+
+        function clearCloudSubscriptions() {
+            if (unsubLoans) { unsubLoans(); unsubLoans = null; }
+            if (unsubWorkers) { unsubWorkers(); unsubWorkers = null; }
+            if (unsubConfig) { unsubConfig(); unsubConfig = null; }
+        }
+
+        function updateLoginFieldsVisibility() {
+            const authFields = document.getElementById('firebaseAuthFields');
+            const pinGroup = document.getElementById('pinInputGroup');
+            const pinInput = document.getElementById('loginPinInput');
+            if (!authFields || !pinGroup) return;
+
+            if (useCloud && selectedLoginRole === 'ADMIN') {
+                authFields.classList.remove('hidden');
+                pinGroup.classList.add('hidden');
+                if (pinInput) pinInput.required = false;
+            } else {
+                authFields.classList.add('hidden');
+                pinGroup.classList.remove('hidden');
+                if (pinInput) pinInput.required = true;
+            }
+        }
+
+        window.toggleAuthMode = function() {
+            authMode = authMode === 'LOGIN' ? 'REGISTER' : 'LOGIN';
+            const btn = document.getElementById('toggleAuthModeBtn');
+            const submitBtn = document.getElementById('loginSubmitBtn');
+            const hint = document.getElementById('authModeHint');
+            if (authMode === 'REGISTER') {
+                btn.textContent = '¿Ya tienes cuenta? Iniciar sesión';
+                submitBtn.innerHTML = '<i class="fa-solid fa-user-plus"></i><span>Crear Cuenta y Entrar</span>';
+                hint.textContent = 'Se creará tu bóveda privada';
+            } else {
+                btn.textContent = '¿No tienes cuenta? Crear cuenta';
+                submitBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i><span>Ingresar al Sistema</span>';
+                hint.textContent = 'Acceso seguro en la nube';
+            }
+        };
+        function subscribeToCloudCollections(uid) {
+            if (!useCloud || !db || !uid) return;
+            clearCloudSubscriptions();
+
+            // Rutas privadas aisladas por usuario: users/{uid}/...
+            const loansCol = collection(db, 'users', uid, 'loans');
+            const workersCol = collection(db, 'users', uid, 'workers');
+            const configDoc = doc(db, 'users', uid, 'config', 'settings');
+
+            unsubLoans = onSnapshot(loansCol, (snap) => {
+                loans = snap.docs.map(d => d.data());
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(loans));
+                if (currentSession) window.refreshUI();
+            }, (err) => console.error('Error loans snapshot:', err));
+
+            unsubWorkers = onSnapshot(workersCol, (snap) => {
+                workers = snap.docs.map(d => d.data());
+                localStorage.setItem(WORKERS_KEY, JSON.stringify(workers));
+                populateLoginWorkers();
+                if (currentSession && currentSession.role === 'ADMIN') {
+                    populateWorkerFilterDropdown();
+                    if (!document.getElementById('workersModal').classList.contains('hidden')) renderWorkersList();
+                }
+            }, (err) => console.error('Error workers snapshot:', err));
+
+            unsubConfig = onSnapshot(configDoc, (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (data.adminPin) {
+                        adminPin = data.adminPin;
+                        localStorage.setItem(ADMIN_PIN_KEY, adminPin);
+                    }
+                    if (data.appName) {
+                        appName = data.appName;
+                        localStorage.setItem(APP_NAME_KEY, appName);
+                        applyAppName();
+                    }
+                    if (data.currency && currencyConfigs[data.currency]) {
+                        currentCurrency = data.currency;
+                        localStorage.setItem(CURRENCY_KEY, currentCurrency);
+                        syncCurrencySelectors();
+                    }
+                }
+            }, (err) => console.error('Error config snapshot:', err));
+        }
+        async function saveLoanRecord(loan) {
+            const idx = loans.findIndex(l => l.id === loan.id);
+            if (idx === -1) loans.unshift(loan);
+            else loans[idx] = loan;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(loans));
+
+            if (useCloud && db && currentUid) {
+                try {
+                    await setDoc(doc(db, 'users', currentUid, 'loans', loan.id), loan);
+                } catch (e) { console.error(e); }
+            }
+        }
+
+        async function removeLoanRecord(loanId) {
+            loans = loans.filter(l => l.id !== loanId);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(loans));
+            if (useCloud && db && currentUid) {
+                try { await deleteDoc(doc(db, 'users', currentUid, 'loans', loanId)); } catch (e) { console.error(e); }
+            }
+        }
+
+        async function saveWorkerRecord(worker) {
+            const idx = workers.findIndex(w => w.id === worker.id);
+            if (idx === -1) workers.push(worker);
+            else workers[idx] = worker;
+            localStorage.setItem(WORKERS_KEY, JSON.stringify(workers));
+            if (useCloud && db && currentUid) {
+                try { await setDoc(doc(db, 'users', currentUid, 'workers', worker.id), worker); } catch (e) { console.error(e); }
+            }
+        }
+
+        async function removeWorkerRecord(workerId) {
+            workers = workers.filter(w => w.id !== workerId);
+            localStorage.setItem(WORKERS_KEY, JSON.stringify(workers));
+            if (useCloud && db && currentUid) {
+                try { await deleteDoc(doc(db, 'users', currentUid, 'workers', workerId)); } catch (e) { console.error(e); }
+            }
+        }
+
+        async function saveConfigSettings() {
+            localStorage.setItem(ADMIN_PIN_KEY, adminPin);
+            localStorage.setItem(APP_NAME_KEY, appName);
+            localStorage.setItem(CURRENCY_KEY, currentCurrency);
+            if (useCloud && db && currentUid) {
+                try {
+                    await setDoc(doc(db, 'users', currentUid, 'config', 'settings'), {
+                        adminPin, appName, currency: currentCurrency
+                    }, { merge: true });
+                } catch (e) { console.error(e); }
+            }
+        }
+
+        window.logout = function() {
+            currentSession = null;
+            document.getElementById('loginPinInput').value = '';
+            updateLoginFieldsVisibility();
+        };
+
         // --- LOGIN Y ROLES ---
+        function populateLoginWorkers() {
+            const select = document.getElementById('loginWorkerSelect');
+            const warn = document.getElementById('noWorkersWarning');
+            if (!select) return;
+            if (workers.length === 0) {
+                select.innerHTML = '<option value="">Sin cobradores registrados</option>';
+                if (warn) warn.classList.remove('hidden');
+            } else {
+                select.innerHTML = workers.map(w => `<option value="${w.id}">${escapeHtml(w.name)} (${escapeHtml(w.zone)})</option>`).join('');
+                if (warn) warn.classList.add('hidden');
+            }
+        }
+
+        function populateWorkerFilterDropdown() {
+            const select = document.getElementById('workerFilterSelect');
+            if (!select) return;
+            const currentVal = select.value || 'ALL';
+            select.innerHTML = `<option value="ALL">Todos los Trabajadores</option><option value="ADMIN_DIRECT">Directos Admin</option>` +
+                workers.map(w => `<option value="${w.id}">${escapeHtml(w.name)} (${escapeHtml(w.zone)})</option>`).join('');
+            if ([...select.options].some(o => o.value === currentVal)) select.value = currentVal;
+        }
+
+        function populateLoanWorkerSelect(selectedId = '') {
+            const select = document.getElementById('loanWorkerId');
+            if (!select) return;
+            if (currentSession && currentSession.role === 'WORKER') {
+                select.innerHTML = `<option value="${currentSession.workerId}">${escapeHtml(currentSession.name)}</option>`;
+                select.disabled = true;
+            } else {
+                select.disabled = false;
+                select.innerHTML = `<option value="">Directo Administrador</option>` +
+                    workers.map(w => `<option value="${w.id}">${escapeHtml(w.name)} (${escapeHtml(w.zone)})</option>`).join('');
+                select.value = selectedId || '';
+            }
+        }
+
         window.selectLoginRole = function(role) {
             selectedLoginRole = role;
             const tabAdmin = document.getElementById('roleTabAdmin');
@@ -1200,73 +1388,15 @@
                 workerBox.classList.remove('hidden');
                 populateLoginWorkers();
             }
-            document.getElementById('loginPinInput').value = '';
-        };
-
-        function populateLoginWorkers() {
-            const select = document.getElementById('loginWorkerSelect');
-            const warning = document.getElementById('noWorkersWarning');
-            if (!select) return;
-
-            if (workers.length === 0) {
-                select.innerHTML = '<option value="">-- Sin trabajadores --</option>';
-                warning.classList.remove('hidden');
-            } else {
-                warning.classList.add('hidden');
-                select.innerHTML = workers.map(w =>
-                    `<option value="${w.id}">${escapeHtml(w.name)} (${escapeHtml(w.zone)})</option>`
-                ).join('');
-            }
-        }
-
-        function populateWorkerFilterDropdown() {
-            const sel = document.getElementById('workerFilterSelect');
-            if (!sel) return;
-            const prev = sel.value || 'ALL';
-            sel.innerHTML = `<option value="ALL">Todos los Trabajadores</option><option value="ADMIN_DIRECT">Directos Admin</option>` +
-                workers.map(w => `<option value="${w.id}">${escapeHtml(w.name)} (${escapeHtml(w.zone)})</option>`).join('');
-            if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
-        }
-
-        function populateLoanWorkerSelect(selectedId = '') {
-            const sel = document.getElementById('loanWorkerId');
-            if (!sel) return;
-            if (currentSession && currentSession.role === 'WORKER') {
-                sel.innerHTML = `<option value="${currentSession.workerId}">${escapeHtml(currentSession.name)} (${escapeHtml(currentSession.zone)})</option>`;
-                sel.disabled = true;
-            } else {
-                sel.disabled = false;
-                sel.innerHTML = `<option value="">Directo Admin</option>` +
-                    workers.map(w => `<option value="${w.id}">${escapeHtml(w.name)} (${escapeHtml(w.zone)})</option>`).join('');
-                sel.value = selectedId || '';
-            }
-        }
-
-        window.handleLogin = function(event) {
-            event.preventDefault();
-            const pin = document.getElementById('loginPinInput').value.trim();
-
-            if (selectedLoginRole === 'ADMIN') {
-                if (pin !== adminPin) {
-                    showToast('PIN de Administrador incorrecto', 'error');
-                    return;
-                }
-                currentSession = { role: 'ADMIN', workerId: null, name: 'Administrador' };
-                enterApplication();
-            } else {
-                const workerId = document.getElementById('loginWorkerSelect').value;
-                const worker = workers.find(w => w.id === workerId);
-                if (!worker) { showToast('Selecciona un trabajador válido', 'error'); return; }
-                if (pin !== worker.pin) { showToast('PIN incorrecto', 'error'); return; }
-                currentSession = { role: 'WORKER', workerId: worker.id, name: worker.name, zone: worker.zone };
-                enterApplication();
-            }
+            updateLoginFieldsVisibility();
         };
 
         function enterApplication() {
             document.getElementById('loginScreen').classList.add('hidden');
-            document.getElementById('appShell').classList.remove('hidden');
-            document.getElementById('appShell').classList.add('flex');
+            document.getElementById('licenseScreen').classList.add('hidden');
+            const shell = document.getElementById('appShell');
+            shell.classList.remove('hidden');
+            shell.classList.add('flex');
 
             const isAdmin = currentSession.role === 'ADMIN';
             document.querySelectorAll('.admin-only').forEach(el => {
@@ -1274,43 +1404,15 @@
                 else el.classList.add('hidden');
             });
 
-            const badge = document.getElementById('sessionRoleBadge');
-            const userNameEl = document.getElementById('sessionUserName');
-            const bannerTitle = document.getElementById('bannerTitle');
-            const bannerSub = document.getElementById('bannerSubtitle');
-            const filterBox = document.getElementById('adminWorkerFilterBox');
-            const exportLabel = document.getElementById('exportBtnLabel');
+            document.getElementById('sessionRoleBadge').textContent = isAdmin ? 'Admin' : 'Cobrador';
+            document.getElementById('sessionUserName').textContent = currentSession.name;
+            document.getElementById('bannerTitle').textContent = isAdmin ? 'Vista Global de Administrador' : `Ruta de ${currentSession.name}`;
+            document.getElementById('bannerSubtitle').textContent = isAdmin ? 'Control consolidado de toda la cartera.' : `Zona: ${currentSession.zone || 'Asignada'}`;
+            document.getElementById('adminWorkerFilterBox').classList.toggle('hidden', !isAdmin);
 
-            if (isAdmin) {
-                badge.textContent = 'Admin';
-                badge.className = 'text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-brand-100 text-brand-700';
-                userNameEl.textContent = 'Control Total';
-                bannerTitle.textContent = 'Vista Global de Administrador';
-                bannerSub.textContent = 'Visibilidad completa de todos los trabajadores y sus carteras.';
-                filterBox.classList.remove('hidden');
-                exportLabel.textContent = 'Respaldar';
-                populateWorkerFilterDropdown();
-            } else {
-                badge.textContent = 'Cobrador';
-                badge.className = 'text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
-                userNameEl.textContent = `${currentSession.name} • ${currentSession.zone}`;
-                bannerTitle.textContent = `Mi Cartera (${currentSession.name})`;
-                bannerSub.textContent = 'Solo ves y gestionas los préstamos asignados a tu ruta.';
-                filterBox.classList.add('hidden');
-                exportLabel.textContent = 'Exportar';
-            }
-
+            if (isAdmin) populateWorkerFilterDropdown();
             window.refreshUI();
         }
-
-        window.logout = function() {
-            currentSession = null;
-            document.getElementById('loginPinInput').value = '';
-            document.getElementById('appShell').classList.add('hidden');
-            document.getElementById('appShell').classList.remove('flex');
-            document.getElementById('loginScreen').classList.remove('hidden');
-            populateLoginWorkers();
-        };
 
         // --- FILTRADO Y RENDERIZADO PRINCIPAL ---
         function getVisibleLoans() {
@@ -1615,101 +1717,176 @@
                     renewed: false,
                     createdAt: new Date().toISOString()
                 };
+
                 if (renewFromId) {
-                    const prev = loans.find(l => l.id === renewFromId);
-                    if (prev) await saveLoanRecord({ ...prev, renewed: true, settled: true });
+                    const oldLoan = loans.find(l => l.id === renewFromId);
+                    if (oldLoan) {
+                        await saveLoanRecord({ ...oldLoan, renewed: true, settled: true });
+                    }
                 }
+
                 await saveLoanRecord(newLoan);
-                showToast(renewFromId ? 'Préstamo renovado con éxito' : 'Préstamo registrado con éxito', 'success');
+                showToast(renewFromId ? 'Préstamo renovado correctamente' : 'Préstamo guardado correctamente', 'success');
             }
 
             window.closeModal('loanModal');
             window.refreshUI();
         };
 
-        // --- MODAL DE ABONOS Y RECIBO WHATSAPP ---
-        let activePaymentLoanId = null;
+        function showLicenseScreen(message) {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('appShell').classList.add('hidden');
+            document.getElementById('appShell').classList.remove('flex');
+            const ls = document.getElementById('licenseScreen');
+            ls.classList.remove('hidden');
+            document.getElementById('licenseUserEmail').textContent = currentSession?.name || '';
+            if (message) document.getElementById('licenseStatusMessage').textContent = message;
+        }
 
-        window.openPaymentModal = function(loanId) {
-            const l = loans.find(x => x.id === loanId);
-            if (!l) return;
-            activePaymentLoanId = loanId;
-            const st = getLoanStatus(l);
-            const monthlyInt = l.principal * (l.interestRate / 100);
-
-            document.getElementById('paymentLoanId').value = l.id;
-            document.getElementById('payClientName').textContent = l.clientName;
-            document.getElementById('payClientDoc').textContent = l.clientDocument || '-';
-            document.getElementById('payPendingPrincipal').textContent = formatMoney(Math.max(0, l.principal - st.capitalPaid));
-            document.getElementById('payMonthlyInterest').textContent = formatMoney(monthlyInt);
-            document.getElementById('paySuggestedInstallment').textContent = formatMoney(l.installmentAmount);
-            document.getElementById('payRemainingBalance').textContent = formatMoney(st.remaining);
-            document.getElementById('settleInterestAmountLabel').textContent = formatMoney(monthlyInt);
-            document.getElementById('paymentDate').value = todayStr();
-            document.getElementById('paymentNote').value = '';
-            document.getElementById('settleIncludeInterest').checked = false;
-
-            document.getElementById('btnFillInstallment').onclick = () => {
-                document.getElementById('paymentAmount').value = Math.min(l.installmentAmount, st.remaining).toFixed(2);
-            };
-            document.getElementById('btnFillFull').onclick = () => {
-                document.getElementById('paymentAmount').value = st.remaining.toFixed(2);
-            };
-
-            window.selectPaymentType('CAPITAL');
-            window.openModal('paymentModal');
-        };
-
-        window.selectPaymentType = function(type) {
-            document.getElementById('paymentType').value = type;
-            const btnCap = document.getElementById('payTypeBtnCapital');
-            const btnInt = document.getElementById('payTypeBtnInterest');
-            const btnSet = document.getElementById('payTypeBtnSettle');
-            const info = document.getElementById('payTypeInfoBox');
-            const settleBox = document.getElementById('settleOptionsBox');
-            const quickBtns = document.getElementById('payQuickFillBtns');
-
-            const inactive = 'py-2.5 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold text-[11px] flex flex-col items-center gap-1 transition';
-            btnCap.className = inactive; btnInt.className = inactive; btnSet.className = inactive;
-
-            if (type === 'CAPITAL') {
-                btnCap.className = 'py-2.5 px-2 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-800 font-bold text-[11px] flex flex-col items-center gap-1 transition';
-                info.innerHTML = '<i class="fa-solid fa-circle-info mr-1"></i> Reduce el saldo pendiente / capital del préstamo normalmente.';
-                info.className = 'p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-[11px] text-emerald-800';
-                settleBox.classList.add('hidden');
-                quickBtns.classList.remove('hidden');
-            } else if (type === 'INTEREST') {
-                btnInt.className = 'py-2.5 px-2 rounded-xl border-2 border-purple-600 bg-purple-50 text-purple-800 font-bold text-[11px] flex flex-col items-center gap-1 transition';
-                info.innerHTML = '<i class="fa-solid fa-circle-info mr-1"></i> Registra ganancia por interés sin descontar el capital adeudado.';
-                info.className = 'p-3 rounded-xl bg-purple-50/70 border border-purple-200 text-[11px] text-purple-800';
-                settleBox.classList.add('hidden');
-                quickBtns.classList.add('hidden');
-            } else {
-                btnSet.className = 'py-2.5 px-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-800 font-bold text-[11px] flex flex-col items-center gap-1 transition';
-                info.innerHTML = '<i class="fa-solid fa-circle-info mr-1"></i> Cierra el préstamo cobrando el capital pendiente.';
-                info.className = 'p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 text-[11px] text-indigo-800';
-                settleBox.classList.remove('hidden');
-                quickBtns.classList.add('hidden');
+        async function checkUserLicense(uid, email) {
+            if (!useCloud || !db || !uid) return { valid: true, lifetime: true };
+            if (email && VIP_EMAILS.map(e => e.toLowerCase()).includes(email.toLowerCase())) {
+                return { valid: true, lifetime: true };
             }
-            window.updatePaymentTypeAmount();
+            try {
+                const licSnap = await getDoc(doc(db, 'users', uid, 'config', 'license'));
+                if (!licSnap.exists()) {
+                    return { valid: false, reason: 'Aún no has activado una licencia en esta cuenta.' };
+                }
+                const data = licSnap.data();
+                if (data.activa === false) {
+                    return { valid: false, reason: 'Tu licencia fue desactivada. Contacta a soporte.' };
+                }
+                if (data.vitalicia === true || data.tipo === 'VITALICIA' || data.tipo === 'LIFETIME') {
+                    return { valid: true, lifetime: true, data };
+                }
+                if (data.fechaVencimiento) {
+                    const today = todayStr();
+                    if (data.fechaVencimiento < today) {
+                        return { valid: false, reason: `Tu licencia venció el ${formatDate(data.fechaVencimiento)}. Renueva para continuar.` };
+                    }
+                }
+                return { valid: true, lifetime: false, data };
+            } catch (e) {
+                console.error('Error verificando licencia:', e);
+                return { valid: false, reason: 'No se pudo verificar la licencia. Intenta de nuevo.' };
+            }
+        }
+
+        window.redeemLicense = async function(event) {
+            event.preventDefault();
+            if (!useCloud || !db || !currentUid) {
+                showToast('Error: Firebase no está conectado', 'error');
+                return;
+            }
+            const serial = document.getElementById('licenseKeyInput').value.trim().toUpperCase();
+            if (!serial) return;
+
+            const btn = document.getElementById('redeemLicenseBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Verificando...</span>';
+
+            try {
+                const licRef = doc(db, 'codigos', serial);
+                const licSnap = await getDoc(licRef);
+                if (!licSnap.exists()) {
+                    showToast('Serial de licencia no encontrado', 'error');
+                    return;
+                }
+                const licData = licSnap.data();
+                if (licData.activa === false) {
+                    showToast('Esta licencia está desactivada', 'error');
+                    return;
+                }
+                if ((licData.usado === true && licData.userId && licData.userId !== currentUid) || (licData.userId && licData.userId !== currentUid)) {
+                    showToast('Este serial ya fue canjeado por otra cuenta', 'error');
+                    return;
+                }
+                const isLifetime = licData.vitalicia === true || licData.tipo === 'VITALICIA' || licData.tipo === 'LIFETIME' || !licData.fechaVencimiento;
+                if (!isLifetime && licData.fechaVencimiento && licData.fechaVencimiento < todayStr()) {
+                    showToast('Esta licencia ya está vencida', 'error');
+                    return;
+                }
+
+                // Vincular serial a esta cuenta en la colección "codigos" de tu Panel Central
+                await setDoc(licRef, {
+                    usado: true,
+                    usadoEn: new Date().toISOString(),
+                    userId: currentUid,
+                    email: currentSession?.name || '',
+                    activadaEl: new Date().toISOString()
+                }, { merge: true });
+
+                await setDoc(doc(db, 'users', currentUid, 'config', 'license'), {
+                    serial,
+                    activa: true,
+                    vitalicia: isLifetime,
+                    tipo: licData.tipo || (isLifetime ? 'VITALICIA' : 'ESTANDAR'),
+                    fechaVencimiento: isLifetime ? '2099-12-31' : (licData.fechaVencimiento || null),
+                    activadaEl: new Date().toISOString()
+                });
+
+                showToast(isLifetime ? '¡Licencia vitalicia activada!' : '¡Licencia activada con éxito!', 'success');
+                subscribeToCloudCollections(currentUid);
+                enterApplication();
+            } catch (e) {
+                console.error(e);
+                showToast('Error al canjear la licencia', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-unlock-keyhole"></i><span>Activar y Entrar</span>';
+            }
         };
 
-        window.updatePaymentTypeAmount = function() {
-            const l = loans.find(x => x.id === activePaymentLoanId);
-            if (!l) return;
-            const st = getLoanStatus(l);
-            const type = document.getElementById('paymentType').value;
-            const monthlyInt = l.principal * (l.interestRate / 100);
-            const input = document.getElementById('paymentAmount');
+        window.handleLogin = async function(event) {
+            event.preventDefault();
 
-            if (type === 'CAPITAL') {
-                input.value = Math.min(l.installmentAmount, st.remaining).toFixed(2);
-            } else if (type === 'INTEREST') {
-                input.value = monthlyInt.toFixed(2);
+            if (selectedLoginRole === 'ADMIN') {
+                if (useCloud && auth) {
+                    const email = document.getElementById('loginEmailInput').value.trim();
+                    const password = document.getElementById('loginPasswordInput').value;
+                    if (!email || !password) {
+                        showToast('Ingresa tu correo y contraseña', 'error');
+                        return;
+                    }
+                    try {
+                        let cred;
+                        if (authMode === 'REGISTER') {
+                            cred = await createUserWithEmailAndPassword(auth, email, password);
+                            showToast('¡Cuenta creada y bóveda privada activada!', 'success');
+                        } else {
+                            cred = await signInWithEmailAndPassword(auth, email, password);
+                        }
+                        currentUid = cred.user.uid;
+                        currentSession = { role: 'ADMIN', workerId: null, name: cred.user.email || 'Administrador' };
+                        const licCheck = await checkUserLicense(currentUid, cred.user.email);
+                        if (!licCheck.valid) {
+                            showLicenseScreen(licCheck.reason);
+                            return;
+                        }
+                        subscribeToCloudCollections(currentUid);
+                        enterApplication();
+                    } catch (err) {
+                        showToast(err.code === 'auth/email-already-in-use' ? 'Ese correo ya está registrado' : 'Correo o contraseña incorrectos', 'error');
+                    }
+                    return;
+                }
+
+                const pin = document.getElementById('loginPinInput').value.trim();
+                if (pin !== adminPin) {
+                    showToast('PIN de Administrador incorrecto', 'error');
+                    return;
+                }
+                currentSession = { role: 'ADMIN', workerId: null, name: 'Administrador' };
+                enterApplication();
             } else {
-                const pendingCap = Math.max(0, l.principal - st.capitalPaid);
-                const includeInt = document.getElementById('settleIncludeInterest').checked;
-                input.value = (pendingCap + (includeInt ? monthlyInt : 0)).toFixed(2);
+                const pin = document.getElementById('loginPinInput').value.trim();
+                const workerId = document.getElementById('loginWorkerSelect').value;
+                const worker = workers.find(w => w.id === workerId);
+                if (!worker) { showToast('Selecciona un trabajador válido', 'error'); return; }
+                if (pin !== worker.pin) { showToast('PIN incorrecto', 'error'); return; }
+                currentSession = { role: 'WORKER', workerId: worker.id, name: worker.name, zone: worker.zone };
+                enterApplication();
             }
         };
 
@@ -1724,12 +1901,13 @@
             const date = document.getElementById('paymentDate').value || todayStr();
             const note = document.getElementById('paymentNote').value.trim();
 
-            if (!amount || amount <= 0) { showToast('Ingresa un monto válido', 'error'); return; }
-
             const payment = {
-                id: 'pay_' + Date.now() + '_' + Math.random().toString(36).substring(2, 5),
-                amount, date, type, note,
-                workerId: currentSession?.workerId || l.workerId || null,
+                id: 'pay_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+                type,
+                amount,
+                date,
+                note,
+                workerId: currentSession?.role === 'WORKER' ? currentSession.workerId : (l.workerId || null),
                 createdAt: new Date().toISOString()
             };
 
@@ -1765,6 +1943,20 @@
             };
 
             window.openModal('receiptModal');
+        };
+
+        window.logout = async function() {
+            currentSession = null;
+            if (useCloud && auth && auth.currentUser) {
+                try { await signOut(auth); } catch (e) { console.error(e); }
+            }
+            document.getElementById('loginPinInput').value = '';
+            document.getElementById('appShell').classList.add('hidden');
+            document.getElementById('appShell').classList.remove('flex');
+            document.getElementById('licenseScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            populateLoginWorkers();
+            updateLoginFieldsVisibility();
         };
 
         // --- DETALLE, CALENDARIO DE CUOTAS E HISTORIAL ---
