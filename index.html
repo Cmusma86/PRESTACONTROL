@@ -784,6 +784,7 @@
         // Correos VIP con acceso vitalicio directo (sin necesidad de serial)
         // Ejemplo: ["mama@gmail.com"]
         const VIP_EMAILS = [];
+        const STORAGE_KEY = 'prestacontrol_loans_v3';
         const WORKERS_KEY = 'prestacontrol_workers_v3';
         const ADMIN_PIN_KEY = 'prestacontrol_admin_pin_v3';
         const CURRENCY_KEY = 'prestacontrol_currency_v3';
@@ -1113,13 +1114,13 @@
 
             unsubLoans = onSnapshot(loansCol, (snap) => {
                 loans = snap.docs.map(d => d.data());
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(loans));
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(loans)); } catch {}
                 if (currentSession) window.refreshUI();
             }, (err) => console.error('Error loans snapshot:', err));
 
             unsubWorkers = onSnapshot(workersCol, (snap) => {
                 workers = snap.docs.map(d => d.data());
-                localStorage.setItem(WORKERS_KEY, JSON.stringify(workers));
+                try { localStorage.setItem(WORKERS_KEY, JSON.stringify(workers)); } catch {}
                 populateLoginWorkers();
                 if (currentSession && currentSession.role === 'ADMIN') {
                     populateWorkerFilterDropdown();
@@ -1132,16 +1133,16 @@
                     const data = snap.data();
                     if (data.adminPin) {
                         adminPin = data.adminPin;
-                        localStorage.setItem(ADMIN_PIN_KEY, adminPin);
+                        try { localStorage.setItem(ADMIN_PIN_KEY, adminPin); } catch {}
                     }
                     if (data.appName) {
                         appName = data.appName;
-                        localStorage.setItem(APP_NAME_KEY, appName);
+                        try { localStorage.setItem(APP_NAME_KEY, appName); } catch {}
                         applyAppName();
                     }
                     if (data.currency && currencyConfigs[data.currency]) {
                         currentCurrency = data.currency;
-                        localStorage.setItem(CURRENCY_KEY, currentCurrency);
+                        try { localStorage.setItem(CURRENCY_KEY, currentCurrency); } catch {}
                         syncCurrencySelectors();
                     }
                 }
@@ -1151,18 +1152,21 @@
             const idx = loans.findIndex(l => l.id === loan.id);
             if (idx === -1) loans.unshift(loan);
             else loans[idx] = loan;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(loans));
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(loans)); } catch {}
 
             if (useCloud && db && currentUid) {
                 try {
                     await setDoc(doc(db, 'users', currentUid, 'loans', loan.id), loan);
-                } catch (e) { console.error(e); }
+                } catch (e) {
+                    console.error(e);
+                    showToast('Guardado local; revisa permisos de Firestore para sincronizar', 'info');
+                }
             }
         }
 
         async function removeLoanRecord(loanId) {
             loans = loans.filter(l => l.id !== loanId);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(loans));
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(loans)); } catch {}
             if (useCloud && db && currentUid) {
                 try { await deleteDoc(doc(db, 'users', currentUid, 'loans', loanId)); } catch (e) { console.error(e); }
             }
@@ -1172,7 +1176,7 @@
             const idx = workers.findIndex(w => w.id === worker.id);
             if (idx === -1) workers.push(worker);
             else workers[idx] = worker;
-            localStorage.setItem(WORKERS_KEY, JSON.stringify(workers));
+            try { localStorage.setItem(WORKERS_KEY, JSON.stringify(workers)); } catch {}
             if (useCloud && db && currentUid) {
                 try { await setDoc(doc(db, 'users', currentUid, 'workers', worker.id), worker); } catch (e) { console.error(e); }
             }
@@ -1180,16 +1184,18 @@
 
         async function removeWorkerRecord(workerId) {
             workers = workers.filter(w => w.id !== workerId);
-            localStorage.setItem(WORKERS_KEY, JSON.stringify(workers));
+            try { localStorage.setItem(WORKERS_KEY, JSON.stringify(workers)); } catch {}
             if (useCloud && db && currentUid) {
                 try { await deleteDoc(doc(db, 'users', currentUid, 'workers', workerId)); } catch (e) { console.error(e); }
             }
         }
 
         async function saveConfigSettings() {
-            localStorage.setItem(ADMIN_PIN_KEY, adminPin);
-            localStorage.setItem(APP_NAME_KEY, appName);
-            localStorage.setItem(CURRENCY_KEY, currentCurrency);
+            try {
+                localStorage.setItem(ADMIN_PIN_KEY, adminPin);
+                localStorage.setItem(APP_NAME_KEY, appName);
+                localStorage.setItem(CURRENCY_KEY, currentCurrency);
+            } catch {}
             if (useCloud && db && currentUid) {
                 try {
                     await setDoc(doc(db, 'users', currentUid, 'config', 'settings'), {
@@ -1551,56 +1557,66 @@
 
         window.saveLoan = async function(event) {
             event.preventDefault();
-            const editId = document.getElementById('editLoanId').value;
-            const renewFromId = document.getElementById('renewFromLoanId').value;
+            const saveBtn = document.getElementById('saveLoanBtn');
+            if (saveBtn) saveBtn.disabled = true;
 
-            const principal = parseFloat(document.getElementById('loanAmount').value);
-            const interestRate = parseFloat(document.getElementById('interestRate').value);
-            const termValue = parseInt(document.getElementById('termValue').value, 10);
-            const termUnit = document.getElementById('termUnit').value;
-            const paymentFrequency = document.getElementById('paymentFrequency').value;
-            const startDate = document.getElementById('startDate').value;
-            const workerId = currentSession.role === 'WORKER' ? currentSession.workerId : (document.getElementById('loanWorkerId').value || null);
+            try {
+                const editId = document.getElementById('editLoanId').value;
+                const renewFromId = document.getElementById('renewFromLoanId').value;
 
-            const m = computeLoanMath(principal, interestRate, termValue, termUnit, paymentFrequency, startDate);
+                const principal = parseFloat(document.getElementById('loanAmount').value);
+                const interestRate = parseFloat(document.getElementById('interestRate').value);
+                const termValue = parseInt(document.getElementById('termValue').value, 10);
+                const termUnit = document.getElementById('termUnit').value;
+                const paymentFrequency = document.getElementById('paymentFrequency').value;
+                const startDate = document.getElementById('startDate').value;
+                const workerId = currentSession?.role === 'WORKER' ? currentSession.workerId : (document.getElementById('loanWorkerId').value || null);
 
-            const clientData = {
-                clientName: document.getElementById('clientName').value.trim(),
-                clientDocument: document.getElementById('clientDocument').value.trim(),
-                clientPhone: document.getElementById('clientPhone').value.trim(),
-                clientAddress: document.getElementById('clientAddress').value.trim(),
-                workerId, principal, interestRate, termValue, termUnit, paymentFrequency, startDate,
-                dueDate: m.dueDate, totalInterest: m.totalInterest, totalToPay: m.totalToPay,
-                installmentsCount: m.installmentsCount, installmentAmount: m.installmentAmount, stepDays: m.stepDays
-            };
+                const m = computeLoanMath(principal, interestRate, termValue, termUnit, paymentFrequency, startDate);
 
-            if (editId) {
-                const existing = loans.find(l => l.id === editId);
-                if (existing) await saveLoanRecord({ ...existing, ...clientData });
-                showToast('Préstamo actualizado correctamente', 'success');
-            } else {
-                const newLoan = {
-                    id: 'ln_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
-                    ...clientData,
-                    payments: [],
-                    settled: false,
-                    renewed: false,
-                    createdAt: new Date().toISOString()
+                const clientData = {
+                    clientName: document.getElementById('clientName').value.trim(),
+                    clientDocument: document.getElementById('clientDocument').value.trim(),
+                    clientPhone: document.getElementById('clientPhone').value.trim(),
+                    clientAddress: document.getElementById('clientAddress').value.trim(),
+                    workerId, principal, interestRate, termValue, termUnit, paymentFrequency, startDate,
+                    dueDate: m.dueDate, totalInterest: m.totalInterest, totalToPay: m.totalToPay,
+                    installmentsCount: m.installmentsCount, installmentAmount: m.installmentAmount, stepDays: m.stepDays
                 };
 
-                if (renewFromId) {
-                    const oldLoan = loans.find(l => l.id === renewFromId);
-                    if (oldLoan) {
-                        await saveLoanRecord({ ...oldLoan, renewed: true, settled: true });
+                if (editId) {
+                    const existing = loans.find(l => l.id === editId);
+                    if (existing) await saveLoanRecord({ ...existing, ...clientData });
+                    showToast('Préstamo actualizado correctamente', 'success');
+                } else {
+                    const newLoan = {
+                        id: 'ln_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+                        ...clientData,
+                        payments: [],
+                        settled: false,
+                        renewed: false,
+                        createdAt: new Date().toISOString()
+                    };
+
+                    if (renewFromId) {
+                        const oldLoan = loans.find(l => l.id === renewFromId);
+                        if (oldLoan) {
+                            await saveLoanRecord({ ...oldLoan, renewed: true, settled: true });
+                        }
                     }
+
+                    await saveLoanRecord(newLoan);
+                    showToast(renewFromId ? 'Préstamo renovado correctamente' : 'Préstamo guardado correctamente', 'success');
                 }
 
-                await saveLoanRecord(newLoan);
-                showToast(renewFromId ? 'Préstamo renovado correctamente' : 'Préstamo guardado correctamente', 'success');
+                window.closeModal('loanModal');
+                window.refreshUI();
+            } catch (err) {
+                console.error('Error al guardar préstamo:', err);
+                showToast('No se pudo guardar el préstamo', 'error');
+            } finally {
+                if (saveBtn) saveBtn.disabled = false;
             }
-
-            window.closeModal('loanModal');
-            window.refreshUI();
         };
 
         function showLicenseScreen(message) {
