@@ -566,170 +566,30 @@
                 </form>
 
                 <div id="workersListContainer" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
-            </div>
-        </div>
-    </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 3: CONFIGURACIÓN ADMIN                                          -->
-    <!-- ===================================================================== -->
-    <div id="adminSettingsModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-                <h2 class="text-base font-bold text-slate-900">Configuración Administrador</h2>
-                <button onclick="window.closeModal('adminSettingsModal')" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-200 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <form onsubmit="window.updateAdminSettings(event)" class="p-5 space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nombre del Negocio / App</label>
-                    <input type="text" id="customAppNameInput" maxlength="40" placeholder="Ej. Inversiones López"
-                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-brand-500">
-                    <p class="text-[11px] text-slate-400 mt-1">Se mostrará en el login, barra superior, pie de página y WhatsApp.</p>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nuevo PIN de Administrador (opcional, 4 a 6 dígitos)</label>
-                    <input type="password" id="newAdminPinInput" pattern="\d{4,6}" maxlength="6" inputmode="numeric" placeholder="Dejar vacío para no cambiar"
-                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-center text-sm font-bold tracking-widest outline-none focus:ring-2 focus:ring-brand-500">
-                </div>
-                <div class="flex justify-end gap-2">
-                    <button type="button" onclick="window.closeModal('adminSettingsModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Cancelar</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700">Guardar Cambios</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- MODAL 4: REGISTRAR ABONO                                              -->
-    <!-- ===================================================================== -->
-    <div id="paymentModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
-            <div class="px-5 py-4 bg-emerald-50 border-b border-emerald-100 flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center"><i class="fa-solid fa-money-bill-wave"></i></div>
-                    <h2 class="text-base font-bold text-slate-900">Registrar Abono / Pago</h2>
-                </div>
-                <button onclick="window.closeModal('paymentModal')" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-emerald-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <form onsubmit="window.submitPayment(event)" class="p-5 space-y-4">
-                <input type="hidden" id="paymentLoanId">
-                <input type="hidden" id="paymentType" value="CAPITAL">
-
-                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-1.5 text-xs">
-                    <div class="flex justify-between"><span class="text-slate-500">Cliente:</span><span class="font-bold text-slate-800" id="payClientName">-</span></div>
-                    <div class="flex justify-between"><span class="text-slate-500">DNI / Cédula:</span><span class="font-semibold text-slate-700" id="payClientDoc">-</span></div>
-                    <div class="flex justify-between"><span class="text-slate-500">Capital Pendiente:</span><span class="font-semibold text-slate-800" id="payPendingPrincipal">-</span></div>
-                    <div class="flex justify-between"><span class="text-slate-500">Interés Mensual (Ref.):</span><span class="font-semibold text-purple-600" id="payMonthlyInterest">-</span></div>
-                    <div class="flex justify-between"><span class="text-slate-500">Cuota sugerida:</span><span class="font-semibold text-brand-600" id="paySuggestedInstallment">-</span></div>
-                    <div class="flex justify-between text-sm pt-2 border-t border-slate-200"><span class="font-semibold text-slate-600">Saldo Total Restante:</span><span class="font-extrabold text-rose-600" id="payRemainingBalance">-</span></div>
-                </div>
-
-                <!-- Selector de Tipo de Pago -->
-                <div class="space-y-1.5">
-                    <label class="block text-xs font-bold text-slate-700">Tipo de Pago *</label>
-                    <div class="grid grid-cols-3 gap-2" id="paymentTypeSelector">
-                        <button type="button" onclick="window.selectPaymentType('CAPITAL')" id="payTypeBtnCapital"
-                            class="py-2.5 px-2 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-800 font-bold text-[11px] flex flex-col items-center gap-1 transition">
-                            <i class="fa-solid fa-coins text-sm"></i>
-                            <span class="text-center leading-tight">Capital / Cuota</span>
-                        </button>
-                        <button type="button" onclick="window.selectPaymentType('INTEREST')" id="payTypeBtnInterest"
-                            class="py-2.5 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold text-[11px] flex flex-col items-center gap-1 transition">
-                            <i class="fa-solid fa-percent text-sm"></i>
-                            <span class="text-center leading-tight">Solo Interés</span>
-                        </button>
-                        <button type="button" onclick="window.selectPaymentType('SETTLE')" id="payTypeBtnSettle"
-                            class="py-2.5 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold text-[11px] flex flex-col items-center gap-1 transition">
-                            <i class="fa-solid fa-circle-check text-sm"></i>
-                            <span class="text-center leading-tight">Liquidar Deuda</span>
-                        </button>
+                <!-- Enlace de invitación para el teléfono del cobrador -->
+                <div id="workerInviteLinkBox" class="hidden bg-emerald-50/80 border border-emerald-200 rounded-2xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-emerald-900"><i class="fa-solid fa-link mr-1 text-emerald-600"></i> Enlace para el teléfono del Cobrador</span>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Auto-sincroniza</span>
                     </div>
-                </div>
-
-                <!-- Panel Informativo Dinámico según Tipo de Pago -->
-                <div id="payTypeInfoBox" class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-[11px] text-emerald-800">
-                    <i class="fa-solid fa-circle-info mr-1"></i> Reduce el saldo pendiente / capital del préstamo normalmente.
-                </div>
-
-                <!-- Opción exclusiva para Liquidar Deuda -->
-                <div id="settleOptionsBox" class="hidden p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2">
-                    <label class="flex items-center gap-2 text-xs font-semibold text-indigo-900 cursor-pointer">
-                        <input type="checkbox" id="settleIncludeInterest" onchange="window.updatePaymentTypeAmount()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500">
-                        <span>Incluir interés del periodo actual (<span id="settleInterestAmountLabel">0,00 €</span>)</span>
-                    </label>
-                    <p class="text-[11px] text-indigo-700 leading-snug">
-                        Al confirmar, el saldo pendiente pasará a <strong>0</strong> y el préstamo quedará marcado como <strong>Pagado / Liquidado</strong> sin cobrar intereses futuros.
+                    <p class="text-[11px] text-emerald-800 leading-snug">
+                        Envía este enlace a tus cobradores. Al abrirlo en su celular, verán sus nombres y podrán entrar con su <strong>PIN de 4 dígitos</strong>.
                     </p>
-                </div>
-
-                <div>
-                    <div class="flex items-center justify-between mb-1">
-                        <label class="text-xs font-semibold text-slate-700">Monto del Abono *</label>
-                        <div class="flex gap-1.5" id="payQuickFillBtns">
-                            <button type="button" id="btnFillInstallment" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-50 text-brand-700">1 Cuota</button>
-                            <button type="button" id="btnFillFull" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">Saldo Total</button>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="workerInviteUrlInput" readonly
+                            class="flex-1 px-3 py-2 bg-white border border-emerald-200 rounded-xl text-[11px] font-mono text-slate-700 outline-none">
+                        <div class="flex gap-1.5 shrink-0">
+                            <button type="button" onclick="window.copyWorkerInviteLink()"
+                                class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5">
+                                <i class="fa-solid fa-copy"></i> Copiar
+                            </button>
+                            <button type="button" onclick="window.shareWorkerInviteWhatsApp()"
+                                class="px-3 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs font-bold flex items-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                            </button>
                         </div>
                     </div>
-                    <input type="number" id="paymentAmount" required min="0.01" step="0.01"
-                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-base font-bold outline-none focus:ring-2 focus:ring-emerald-500">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Fecha *</label>
-                        <input type="date" id="paymentDate" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nota</label>
-                        <input type="text" id="paymentNote" placeholder="Efectivo en ruta" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none">
-                    </div>
-                </div>
-                <div class="flex justify-end gap-2">
-                    <button type="button" onclick="window.closeModal('paymentModal')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Cancelar</button>
-                    <button type="submit" id="submitPaymentBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">Confirmar Pago</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- MODAL 5: DETALLE E HISTORIAL                                          -->
-    <!-- ===================================================================== -->
-    <div id="detailsModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
-            <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-                <div>
-                    <h2 class="text-base sm:text-lg font-bold text-slate-900" id="detailClientName">Detalle</h2>
-                    <p class="text-xs text-slate-500" id="detailClientPhone">-</p>
-                </div>
-                <button onclick="window.closeModal('detailsModal')" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-200 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div class="p-4 sm:p-6 space-y-4">
-                <div id="detailClientIdentityBox" class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-3.5 text-xs space-y-1"></div>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs" id="detailSummaryGrid"></div>
-                <div>
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex justify-between">
-                        <span>Calendario de Cuotas</span>
-                        <span id="detailScheduleCount" class="text-indigo-600">0 cuotas</span>
-                    </h3>
-                    <div id="installmentScheduleList" class="max-h-40 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-xl bg-slate-50/50"></div>
-                </div>
-                <div>
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex justify-between">
-                        <span>Historial de Abonos</span>
-                        <span id="detailPaymentCount" class="text-brand-600">0 pagos</span>
-                    </h3>
-                    <div id="paymentHistoryList" class="max-h-56 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-xl"></div>
-                </div>
-                <div class="flex flex-wrap justify-between items-center gap-2">
-                    <div class="flex gap-2">
-                        <button type="button" id="detailWhatsappBtn" class="px-3.5 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs font-semibold flex items-center gap-1.5">
-                            <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
-                        </button>
-                        <a id="detailMapBtn" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-1.5">
-                            <i class="fa-solid fa-map-location-dot"></i> Mapa
-                        </a>
-                    </div>
-                    <button type="button" onclick="window.closeModal('detailsModal')" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-semibold">Cerrar</button>
                 </div>
             </div>
         </div>
@@ -1170,12 +1030,22 @@
                     updateCloudBadge(true, 'Firebase Auth listo (Rutas privadas users/{uid})');
                     updateLoginFieldsVisibility();
 
+                    // Detectar si se abrió mediante enlace de invitación para cobrador (?empresa=UID)
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const invitedEmpresaUid = urlParams.get('empresa');
+                    if (invitedEmpresaUid) {
+                        currentUid = invitedEmpresaUid;
+                        subscribeToCloudCollections(invitedEmpresaUid);
+                        window.selectLoginRole('WORKER');
+                        updateCloudBadge(true, 'Modo Cobrador conectado a empresa');
+                    }
+
                     onAuthStateChanged(auth, (user) => {
                         if (user) {
                             currentUid = user.uid;
                             subscribeToCloudCollections(user.uid);
                             updateCloudBadge(true, `Nube activa: ${user.email || 'Sesión segura'}`);
-                        } else {
+                        } else if (!invitedEmpresaUid) {
                             currentUid = null;
                             clearCloudSubscriptions();
                         }
@@ -2186,8 +2056,40 @@
             document.getElementById('newWorkerName').value = '';
             document.getElementById('newWorkerZone').value = '';
             document.getElementById('newWorkerPin').value = '';
+
+            // Mostrar enlace de invitación si está conectado a Firebase
+            const inviteBox = document.getElementById('workerInviteLinkBox');
+            const inviteInput = document.getElementById('workerInviteUrlInput');
+            if (inviteBox && inviteInput && useCloud && currentUid) {
+                const baseUrl = window.location.origin + window.location.pathname;
+                inviteInput.value = `${baseUrl}?empresa=${currentUid}`;
+                inviteBox.classList.remove('hidden');
+            } else if (inviteBox) {
+                inviteBox.classList.add('hidden');
+            }
+
             renderWorkersList();
             window.openModal('workersModal');
+        };
+
+        window.copyWorkerInviteLink = function() {
+            const input = document.getElementById('workerInviteUrlInput');
+            if (!input || !input.value) return;
+            input.select();
+            input.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('Enlace para cobrador copiado', 'success');
+            } catch {
+                showToast('No se pudo copiar el enlace', 'error');
+            }
+        };
+
+        window.shareWorkerInviteWhatsApp = function() {
+            const input = document.getElementById('workerInviteUrlInput');
+            if (!input || !input.value) return;
+            const msg = `Hola, aquí tienes tu enlace de acceso a *${appName}* para registrar tus cobros:\n${input.value}\n\nIngresa seleccionando tu nombre y tu PIN de 4 dígitos.`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
         };
 
         window.editWorker = function(workerId) {
